@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오토프레시 AutoFresh — 산지 직송 B2B 자동발주 포털 | 오토툴즈랩</title>
-<meta name="description" content="가입비·예치금 0원, 최소 1건 발주, 100% 모바일. 셀러는 발주서·송장을 한 번에 변환하고, 농가는 쓰시던 발주서 양식 그대로. 상세페이지와 릴스·쇼츠 소스, CS 자동 응대·농가 보상 전달 양식까지 무료 제공.">
+<meta name="description" content="가입비·예치금 0원, 최소 1건 발주, 100% 모바일. 셀러는 발주서·송장을 한 번에 변환하고, 농가는 쓰시던 발주서 양식 그대로. 원클릭 상품 등록(3사 권장 판매가·일괄등록 CSV), 실시간 순수익 정산판, 출고 마감 지각 알람, 상세페이지·릴스·쇼츠 소스까지 무료.">
 <meta name="theme-color" content="#0BA768">
 <meta property="og:title" content="오토프레시 AutoFresh — 산지 직송 B2B 자동발주 포털">
 <meta property="og:description" content="가입비·예치금 0원 · 최소 1건 발주 · 100% 모바일. 발주서·송장 변환기, 수익 계산기, CS 자동 응대까지 지금 바로 써보세요.">
@@ -267,6 +267,85 @@ td.row-del{padding:6px;text-align:center;white-space:nowrap}
 td.row-del button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;width:27px;height:27px;line-height:1;font-size:15px;cursor:pointer;font-family:inherit}
 td.row-del button:hover{border-color:#F0BDBD;color:var(--danger);background:#FFF6F6}
 
+/* ================= 셀러 3대 기능 (상품등록 생성기 · 순수익 정산판 · 출고 지각 알람) ================= */
+.ss-grid{display:grid;gap:12px}
+@media (min-width:900px){.ss-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.ss-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ss-card-head h3{font-size:16px;margin:0}
+.ss-empty{font-size:12.8px;color:var(--muted);line-height:1.7;margin:0;padding:14px;background:#F8FCFA;border:1px dashed var(--line);border-radius:12px}
+.btn.xs{padding:6px 9px;font-size:11.5px;border-radius:8px}
+input[type=time]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff}
+input[type=time]:focus{outline:none;border-color:#9FD8BA;box-shadow:0 0 0 4px rgba(11,167,104,.10)}
+/* 견적 */
+.q-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.q-sum>div{background:#F7FBF9;border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
+.q-sum span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:2px}
+.q-sum b{font-size:13.5px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.q-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;background:#fff}
+.q-row.is-best{border-color:#B7E6CD;background:linear-gradient(135deg,#F3FCF7,#fff)}
+.q-row.is-bad{border-color:#F3D6D0;background:#FFF9F8}
+.q-mk b{display:block;font-size:13.5px;letter-spacing:-.02em}
+.q-mk small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.q-price{font-size:20px;font-weight:800;letter-spacing:-.04em;color:var(--brand-d);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.q-best{display:inline-block;font-style:normal;font-size:10px;font-weight:800;color:#0B7A46;background:#E8F8F0;border:1px solid #C7E9D3;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:3px}
+.q-meta{grid-column:1/-1;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:7px}
+.q-meta b{color:var(--ink-2)}
+/* 목록 */
+.ss-items{display:grid;gap:7px}
+.ss-item{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#FBFEFC}
+.ss-item-no{width:22px;height:22px;flex:0 0 22px;border-radius:7px;background:var(--brand-l);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.ss-item-nm{flex:1;min-width:0;font-size:13px}
+.ss-item-nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ss-item-nm small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+/* 정산판 KPI */
+.ss-kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+@media (min-width:760px){.ss-kpi{grid-template-columns:repeat(3,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;min-width:0}
+.kpi span{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:2px}
+.kpi b{display:block;font-size:19px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi b.neg{color:var(--danger)}
+.kpi small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.kpi.is-hero{grid-column:1/-1;background:linear-gradient(135deg,#F1FBF6,#FBFEFC);border-color:#CDEBDA}
+.kpi.is-hero b{font-size:26px;color:var(--brand-d)}
+.bar-row{margin-top:11px}
+.bar-top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;align-items:baseline}
+.bar-top b{font-size:13px;letter-spacing:-.02em}
+.bar-top span{color:var(--ink-2);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:9px;border-radius:999px;background:#EDF5F0;margin:5px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0BA768,#5FD3A0)}
+.bar-sub{font-size:11px;color:var(--muted)}
+.ss-table{min-width:520px}
+.ss-table td b.neg{color:var(--danger)}
+#stWrap table{min-width:900px}
+/* 출고 알람 */
+.ss-alert{display:grid;gap:3px;border-radius:14px;padding:13px 15px;margin-bottom:12px;border:1px solid var(--line);background:#F7FBF9}
+.ss-alert b{font-size:14px;letter-spacing:-.02em}
+.ss-alert span{font-size:12px;color:var(--muted)}
+.ss-alert.is-late{background:#FFF3F2;border-color:#F5CFC9}
+.ss-alert.is-late b{color:#B4362A}
+.ss-alert.is-soon{background:#FFF9EC;border-color:#F2E0BE}
+.ss-alert.is-soon b{color:#8A6316}
+.ss-alert.is-ok{background:#F3FBF6;border-color:#CDEBDA}
+.ss-alert.is-ok b{color:#0B7A46}
+.ss-tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;background:#F1F5F3;color:var(--muted)}
+.ss-tag.is-late{background:#FFE9E6;color:#B4362A}
+.ss-tag.is-soon{background:#FFF1D8;color:#8A6316}
+.ss-tag.is-done{background:#EFFAF3;color:#0B7A46}
+.ss-tag.is-skip{background:#F1F5F3;color:#7A8C83}
+.ss-miss{color:var(--danger);font-weight:800}
+tr.is-late td{background:#FFFBFA}
+tr.is-soon td{background:#FFFDF6}
+tr.is-done td,tr.is-skip td{color:var(--muted)}
+#alWrap table{min-width:860px}
+.nav-badge{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--danger);color:#fff;font-size:10.5px;font-weight:800;vertical-align:1px}
+/* 홍보 블록 */
+.ss-promo{margin-top:16px;border:1px solid #E3F3EA;border-radius:var(--r);padding:16px;background:var(--mint)}
+.ss-promo .ss-promo-head{margin-bottom:12px}
+.ss-promo .ss-promo-head h3{font-size:17px;letter-spacing:-.03em}
+.ss-promo .ss-promo-head p{margin-top:7px;font-size:13px;color:var(--muted);line-height:1.7}
+.ss-pico{font-size:22px;line-height:1;margin-bottom:8px}
+.ss-promo .card{background:#fff}
+
 /* cs auto */
 .cs-form{display:grid;gap:13px}
 .grp-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
@@ -514,9 +593,11 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
     </a>
     <nav class="hdr-nav" aria-label="주요 메뉴">
       <a href="#desk">3사 발주칸</a>
-      <a href="#tools">회원 전용 도구</a>
-      <a href="#calc">수익 계산기</a>
-      <a href="#cs">CS 자동 응대</a>
+      <a href="#listing">상품 등록</a>
+      <a href="#settle">순수익 정산</a>
+      <a href="#alarm">출고 알람<span class="nav-badge" id="navAlarmBadge" hidden></span></a>
+      <a href="#calc">계산기</a>
+      <a href="#cs">CS 응대</a>
       <a href="#faq">FAQ</a>
       <a href="#apply" class="hdr-cta">입점 문의</a>
     </nav>
@@ -550,7 +631,7 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
       <div data-v="seller">
         <p class="eyebrow"><span class="dot"></span> 산지 직송 B2B 자동발주 포털</p>
         <h1>사장님은 판매에만<br>집중하실 수 있도록<br><em>우리가 돕겠습니다.</em></h1>
-        <p class="lede">재고도, 초기 투자도 없이 산지에서 손님에게 바로 갑니다. 셀러가 받은 주문은 <b>농가 표준 발주서 한 장</b>으로 바뀌고, 농가가 올린 송장은 <b>스마트스토어·쿠팡 일괄등록 양식</b>으로 정리됩니다. 상품만 받는 게 아니라 <b>상세페이지와 릴스·쇼츠 소스까지 무료</b>로 드립니다.</p>
+        <p class="lede">재고도, 초기 투자도 없이 산지에서 손님에게 바로 갑니다. 셀러가 받은 주문은 <b>농가 표준 발주서 한 장</b>으로 바뀌고, 농가가 올린 송장은 <b>스마트스토어·쿠팡 일괄등록 양식</b>으로 정리됩니다. 상품만 받는 게 아니라 <b>상세페이지와 릴스·쇼츠 소스까지 무료</b>로 드립니다. <b>상품 등록·순수익 정산·출고 마감 알람</b>은 도구 하나로 끝내세요.</p>
         <div class="pills">
           <span class="pill"><i>✓</i> 가입비·예치금 0원</span>
           <span class="pill"><i>✓</i> 최소 1건 발주</span>
@@ -621,6 +702,9 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
           <h4>✅ 지금 바로 되는 것</h4>
           <ul>
             <li>발주서 · 송장 CSV 변환 (무료 회원가입 후 이용 · 서버 전송 없음)</li>
+            <li>원클릭 상품 등록 — 희망 마진율만 넣으면 3사 권장 판매가·일괄등록 CSV·API 페이로드</li>
+            <li>실시간 순수익 정산판 — 매출·원가·배송비·수수료를 마켓별·상품별·오늘/누적 집계</li>
+            <li>출고 마감 지각 알람 — 미송장 주문만 추려 농가 독촉 문구까지 복사</li>
             <li>건당 순수익 · 권장 판매가 계산</li>
             <li>클레임 응대 답변 · 농가 보상 전달 양식 자동 생성</li>
             <li>휴대폰만으로 발주·송장 파일 만들기</li>
@@ -663,6 +747,34 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
         <h3>💬 CS 자동 응대 · 농가 보상 전달 양식 자동 생성</h3>
         <p>무름·변질, 박스 파손, 수량·중량 부족, 배송 지연, 단순 변심 — 클레임 한 건이 들어오면 <b>고객에게 보낼 1차 답변</b>과 <b>농가에 보낼 보상·재발송 요청서</b>가 동시에 만들어집니다. 매번 문구를 처음부터 쓰지 않아도 되고, 농가와 주고받는 기준도 같은 양식으로 남습니다.</p>
         <p class="meta">무료 회원가입 후 이용 · 입력값은 서버로 전송되지 않음 · <a href="#cs">CS 자동 응대 써보기 →</a></p>
+      </div>
+
+      <div class="ss-promo">
+        <div class="ss-promo-head">
+          <span class="tag tag-seller">셀러 3대 기능</span>
+          <h3>상품 등록 · 순수익 정산 · 출고 알람을 한 화면에서</h3>
+          <p>팔 상품을 올리고, 남는 돈을 확인하고, 늦는 출고를 잡는 일 — 셀러가 매일 반복하는 세 가지를 도구로 묶었습니다. 무료 회원가입 후 바로 쓰실 수 있습니다.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="ss-pico" aria-hidden="true">🏷️</div>
+            <h3>원클릭 상품 등록</h3>
+            <p>농가 상품을 고르고 <b>희망 마진율</b>만 정하면 쿠팡·스마트스토어·토스쇼핑 <b>권장 판매가와 예상 순수익</b>이 바로 나옵니다. 3사 일괄등록 CSV와 API 등록 페이로드까지 원클릭으로.</p>
+            <p class="meta">수수료는 마켓별로 수정 가능 · <a href="#listing">상품 등록 써보기 →</a></p>
+          </article>
+          <article class="card">
+            <div class="ss-pico" aria-hidden="true">📈</div>
+            <h3>실시간 순수익 정산판</h3>
+            <p>주문·매출 내역을 넣으면 <b>매출액 − 농가 도매원가 − 배송비 − 마켓 수수료</b>를 계산해 <b>오늘/누적 실제 순수익과 실수익률</b>을 마켓별·상품별로 보여줍니다. 감으로 장사하지 않게.</p>
+            <p class="meta">웹 시트·대량발주 CSV·3사 발주칸 연동 · <a href="#settle">정산판 써보기 →</a></p>
+          </article>
+          <article class="card">
+            <div class="ss-pico" aria-hidden="true">⏰</div>
+            <h3>출고 마감 지각 알람</h3>
+            <p>마감이 <b>임박했거나 지난 미송장 주문만</b> 자동으로 추려 상단 배지와 리스트로 보여줍니다. 농가에 보낼 <b>카톡·문자 독촉 문구</b>는 버튼 한 번으로 복사됩니다.</p>
+            <p class="meta">당일/익일 마감 기준 설정 · <a href="#alarm">알람 써보기 →</a></p>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -765,7 +877,7 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
 
           <div id="ordTableWrap" class="table-wrap" hidden>
             <table aria-label="변환된 발주서 미리보기">
-              <thead><tr>
+              <thead id="ordHead"><tr>
                 <th>발주번호</th><th>수취인</th><th>연락처</th><th>우편번호</th><th>주소</th><th>상품</th><th>수량</th><th>요청사항</th><th aria-label="행 삭제"></th>
               </tr></thead>
               <tbody id="ordBody"></tbody>
@@ -1141,6 +1253,214 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
   </section>
 
   <!-- ================= APPLY ================= -->
+  <!-- ================= TOOL 4 : 원클릭 상품 등록 ================= -->
+  <section class="sec" id="listing" data-gate>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag tag-tool">무료 도구 ④</span>
+        <h2>원클릭 상품 등록</h2>
+        <p>농가 상품을 고르고 <b>희망 마진율</b>만 정하면 쿠팡·스마트스토어·토스쇼핑 수수료를 반영한 <b>권장 판매가와 예상 순수익</b>이 나옵니다. 그대로 <b>3사 일괄등록 CSV</b>와 <b>API 등록 페이로드</b>까지 만들어 마켓에 올리세요.</p>
+      </div>
+
+      <div class="honest">
+        <span aria-hidden="true">🏷️</span>
+        <div><b>수수료는 출발점일 뿐입니다</b> — 아래 수수료율로 계산하며, 결과는 브라우저에서만 만들어집니다. 실제 수수료는 카테고리·계약·매출 구간에 따라 다르니 마켓 계약서의 요율로 고쳐 쓰세요. 부가세는 1차 농산물 면세 기준으로 계산했습니다.</div>
+      </div>
+
+      <div class="ss-grid">
+        <div class="card">
+          <div class="ss-card-head"><h3>1. 상품 정보</h3><span class="chip">원가·배송비 필수</span></div>
+          <div class="field-row">
+            <div class="field" style="flex:1 1 100%"><label for="lgPick">농가 상품에서 고르기</label><select id="lgPick"></select></div>
+          </div>
+          <div class="field-row">
+            <div class="field" style="flex:1 1 100%"><label for="lgName">상품명</label><input type="text" id="lgName" autocomplete="off" placeholder="예: 제주 노지감귤 3kg"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="lgOption">옵션</label><input type="text" id="lgOption" autocomplete="off" placeholder="예: 가정용"></div>
+            <div class="field"><label for="lgStock">재고 수량</label><input type="number" id="lgStock" value="100" min="0" step="1" inputmode="numeric"></div>
+          </div>
+          <div class="field-row">
+            <div class="field" style="flex:1 1 100%"><label for="lgImage">대표 이미지 URL</label><input type="text" id="lgImage" autocomplete="off" placeholder="https://... (마켓 업로드용)"></div>
+          </div>
+          <div class="field-row">
+            <div class="field" style="flex:1 1 100%"><label for="lgDesc">상세 설명</label><input type="text" id="lgDesc" autocomplete="off" placeholder="한 줄 소개 — 상세페이지·CS 답변에 함께 쓰입니다"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="lgCost">농가 원가(도매가)</label><input type="number" id="lgCost" value="8900" min="0" step="100" inputmode="numeric"></div>
+            <div class="field"><label for="lgShip">배송비</label><input type="number" id="lgShip" value="3000" min="0" step="100" inputmode="numeric"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="lgOrigin">원산지</label><input type="text" id="lgOrigin" autocomplete="off" placeholder="예: 제주 서귀포시"></div>
+            <div class="field"><label for="lgOutbound">출고지</label><input type="text" id="lgOutbound" autocomplete="off" placeholder="예: 제주 서귀포시 산지로 10"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="lgMargin">희망 마진율 (%)</label><input type="number" id="lgMargin" value="20" min="0" max="90" step="1" inputmode="decimal"></div>
+            <!-- data-fee: 정산판과 같은 수수료 값을 함께 쓿니다 -->
+            <div class="field"><label for="lgFeeCoupang">쿠팡 수수료 (%)</label><input type="number" id="lgFeeCoupang" data-fee="coupang" value="10.8" min="0" max="50" step="0.01" inputmode="decimal"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="lgFeeNaver">네이버 수수료 (%)</label><input type="number" id="lgFeeNaver" data-fee="naver" value="6.63" min="0" max="50" step="0.01" inputmode="decimal"></div>
+            <div class="field"><label for="lgFeeToss">토스 수수료 (%)</label><input type="number" id="lgFeeToss" data-fee="toss" value="4.9" min="0" max="50" step="0.01" inputmode="decimal"></div>
+          </div>
+          <div class="row-btns">
+            <button type="button" class="btn primary" id="lgCalc">권장 판매가 계산</button>
+            <button type="button" class="btn dark" id="lgAdd">목록에 추가</button>
+            <button type="button" class="btn ghost" id="lgReset">초기화</button>
+          </div>
+          <div class="msg" id="lgMsg" hidden></div>
+        </div>
+
+        <div class="card">
+          <div class="ss-card-head"><h3>2. 3사 권장 판매가 · 예상 마진</h3><span class="chip">실시간</span></div>
+          <div id="lgQuote"></div>
+          <p class="fine" style="margin-top:10px">권장 판매가 = (원가 + 배송비) ÷ (1 − 수수료율 − 희망 마진율), 10원 단위 올림. 올림 때문에 실제 마진율은 희망보다 조금 높게 나옵니다. 정상가는 판매가의 25% 위를 100원 단위로 올린 표시용 가격입니다.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="ss-card-head"><h3>3. 일괄등록 목록 → CSV · API 페이로드</h3><span class="chip gray" id="lgItemsCount">0개</span></div>
+        <div class="ss-items" id="lgItems"></div>
+        <div class="row-btns">
+          <button type="button" class="btn dark" id="lgCsvAll">3사 CSV 한 번에 받기</button>
+          <button type="button" class="btn ghost sm" id="lgCsvCoupang">쿠팡 CSV</button>
+          <button type="button" class="btn ghost sm" id="lgCsvNaver">네이버 CSV</button>
+          <button type="button" class="btn ghost sm" id="lgCsvToss">토스 CSV</button>
+        </div>
+        <div class="row-btns">
+          <select id="lgPayloadMarket" aria-label="페이로드를 볼 마켓" style="flex:0 0 auto;width:auto;min-width:150px">
+            <option value="coupang">🟠 쿠팡</option>
+            <option value="naver">🟢 네이버 스마트스토어</option>
+            <option value="toss">🔵 토스쇼핑</option>
+          </select>
+          <button type="button" class="btn primary" id="lgPayloadBtn">API 등록 페이로드 미리보기</button>
+        </div>
+        <div class="msg" id="lgMsg2" hidden></div>
+        <pre class="pf-log" id="lgPayload" hidden></pre>
+        <p class="pf-fine">※ CSV는 각 마켓 상품 일괄등록 양식의 열 이름에 맞춰 만들어집니다. 카테고리 코드·배송 템플릿처럼 마켓마다 다른 값은 비워 두었으니 업로드 전에 채워 주세요. 목록이 비어 있으면 지금 폼의 상품 1건으로 바로 내려받습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOOL 5 : 실시간 순수익 정산판 ================= -->
+  <section class="sec" id="settle" data-gate>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag tag-tool">무료 도구 ⑤</span>
+        <h2>실시간 순수익 정산판</h2>
+        <p>주문·매출 내역을 붙여넣거나 3사 발주칸에서 가져오면 <b>매출액 − 농가 도매원가 − 배송비 − 마켓 수수료</b>를 계산해 <b>오늘/누적 실제 순수익과 실수익률</b>을 마켓별·상품별로 보여줍니다. 매출이 아니라 남는 돈을 보세요.</p>
+      </div>
+
+      <div class="honest">
+        <span aria-hidden="true">📈</span>
+        <div><b>계산식</b> — 순수익 = 매출액 − (농가 원가 × 수량) − 배송비 − (매출액 × 마켓 수수료율), 실수익률 = 순수익 ÷ 매출액 × 100. 판매가가 있는 행은 판매가 × 수량을 매출로 보고, 원가·배송비가 비어 있으면 위 상품 목록의 값으로 채웁니다. 입력값은 서버로 전송되지 않습니다.</div>
+      </div>
+
+      <div class="ss-kpi" id="stKpi"></div>
+
+      <div class="ss-grid">
+        <div class="card">
+          <div class="ss-card-head"><h3>1. 주문·매출 넣기</h3><span class="chip">CSV · 붙여넣기</span></div>
+          <div class="field-row">
+            <div class="field"><label for="stMarket">마켓이 비어 있을 때 기본값</label><select id="stMarket"><option value="coupang">쿠팡</option><option value="naver">네이버 스마트스토어</option><option value="toss">토스쇼핑</option></select></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="stFeeCoupang">쿠팡 수수료 (%)</label><input type="number" id="stFeeCoupang" data-fee="coupang" value="10.8" min="0" max="50" step="0.01" inputmode="decimal"></div>
+            <div class="field"><label for="stFeeNaver">네이버 수수료 (%)</label><input type="number" id="stFeeNaver" data-fee="naver" value="6.63" min="0" max="50" step="0.01" inputmode="decimal"></div>
+            <div class="field"><label for="stFeeToss">토스 수수료 (%)</label><input type="number" id="stFeeToss" data-fee="toss" value="4.9" min="0" max="50" step="0.01" inputmode="decimal"></div>
+          </div>
+          <p class="pf-fine" style="margin-top:6px">수수료율은 ④ 상품 등록과 같은 값을 함께 쓿니다. 바꾸면 아래 정산도 바로 다시 계산됩니다.</p>
+          <textarea id="stInput" spellcheck="false" placeholder="주문일자&#9;마켓&#9;상품명&#9;수량&#9;판매가&#10;2026-12-17&#9;쿠팡&#9;제주 노지감귤 3kg&#9;2&#9;17200"></textarea>
+          <div class="drop" id="stDrop" tabindex="0" role="button" aria-label="정산 파일 업로드: CSV·TSV·TXT 파일을 끌어다 놓거나 눌러서 선택하세요">
+            <b>📎 CSV·TSV·TXT 파일 올리기</b><br>마켓에서 내려받은 주문서(CSV 저장)나 직접 만든 정산표를 끌어다 놓거나 눌러서 선택하세요.
+          </div>
+          <input type="file" id="stFile" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+          <div class="row-btns">
+            <button type="button" class="btn primary sm" id="stRun">집계하기</button>
+            <button type="button" class="btn ghost sm" id="stSample">샘플 불러오기</button>
+            <button type="button" class="btn ghost sm" id="stFromDesk">3사 발주칸에서 가져오기</button>
+            <button type="button" class="btn ghost sm" id="stFromSheet">발주서 표에서 가져오기</button>
+            <button type="button" class="btn ghost sm" id="stClear">비우기</button>
+          </div>
+          <div class="msg" id="stMsg" hidden></div>
+          <p class="pf-fine">읽는 열: 주문일자 · 마켓 · 상품명 · 수량 · 판매가(또는 매출액) · 원가 · 배송비 · 수수료율. 열 이름은 조금 달라도 알아서 맞춥니다.</p>
+        </div>
+
+        <div class="card">
+          <div class="ss-card-head"><h3>2. 마켓별 · 상품별 순수익</h3><span class="chip">오늘 / 누적</span></div>
+          <div id="stByMarket"></div>
+          <div style="margin-top:14px" id="stByProduct"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="ss-card-head"><h3>3. 정산 상세</h3><span class="chip gray" id="stCount">집계 전</span></div>
+        <div id="stWrap" class="table-wrap" hidden>
+          <table aria-label="순수익 정산 상세"><thead><tr><th>주문일자</th><th>마켓</th><th>상품명</th><th>수량</th><th>매출액</th><th>농가원가</th><th>배송비</th><th>수수료</th><th>순수익</th><th>실수익률</th></tr></thead><tbody id="stBody"></tbody></table>
+        </div>
+        <div class="row-btns">
+          <button type="button" class="btn dark" id="stCsv">정산 내역 CSV 다운로드</button>
+        </div>
+        <p class="pf-fine">※ 마켓 정산금액은 배송비·쿠폰·반품 차감이 섞여 실제 입금액과 다를 수 있습니다. 이 정산판은 <b>내가 넣은 값 기준</b>의 순수익이며, 통장에 찍히는 금액과 매달 한 번 대조해 보세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOOL 6 : 출고 마감 지각 알람 ================= -->
+  <section class="sec" id="alarm" data-gate>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag tag-tool">무료 도구 ⑥</span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2>출고 마감 지각 알람</h2><span class="pf-badge is-ok" id="alBadge"><i aria-hidden="true"></i><span>정상</span></span></div>
+        <p>발주 건 중 <b>마감이 임박했거나 지났는데 송장번호가 비어 있는 주문</b>만 자동으로 추려냅니다. 위쪽 배지와 리스트로 바로 보이고, 농가에 보낼 <b>카톡·문자 독촉 문구</b>는 버튼 한 번으로 복사됩니다.</p>
+      </div>
+
+      <div class="ss-alert is-ok" id="alBar"><b>아직 불러온 주문이 없습니다</b><span>아래 [샘플]을 눌러 지각·임박·여유가 어떻게 표시되는지 먼저 확인해 보세요.</span></div>
+
+      <div class="ss-grid">
+        <div class="card">
+          <div class="ss-card-head"><h3>1. 마감 기준</h3><span class="chip sun">30초마다 자동 갱신</span></div>
+          <div class="field-row">
+            <div class="field"><label for="alCutoff">마감 시각</label><input type="time" id="alCutoff" value="14:00"></div>
+            <div class="field"><label for="alBasis">마감 기준</label><select id="alBasis"><option value="same-day">주문일 당일 마감</option><option value="next-day">주문일 다음날 마감</option></select></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="alWarn">임박 기준 (분 전)</label><select id="alWarn"><option value="30">30분 전부터</option><option value="60">60분 전부터</option><option value="120" selected>120분 전부터</option><option value="180">180분 전부터</option><option value="240">240분 전부터</option></select></div>
+            <div class="field"><label for="alMarket">주문서 마켓</label><select id="alMarket"><option value="coupang">쿠팡</option><option value="naver">네이버 스마트스토어</option><option value="toss">토스쇼핑</option></select></div>
+          </div>
+          <p class="pf-fine">출고예정일·발송기한 열이 있으면 그 날짜 + 마감 시각으로 계산하고, 없으면 주문일(없으면 오늘) 기준으로 계산합니다. 취소·반품·교환 건은 제외하고, 송장번호가 있으면 출고 완료로 봅니다.</p>
+        </div>
+
+        <div class="card">
+          <div class="ss-card-head"><h3>2. 주문 불러오기</h3><span class="chip">CSV · 붙여넣기</span></div>
+          <textarea id="alInput" spellcheck="false" placeholder="발주번호&#9;상품&#9;수량&#9;출고예정일&#9;주문상태&#9;송장번호&#10;AF-261217-001&#9;제주 노지감귤 3kg&#9;2&#9;2026-12-17&#9;결제완료&#9;"></textarea>
+          <div class="row-btns">
+            <button type="button" class="btn primary sm" id="alRun">알람 확인</button>
+            <button type="button" class="btn ghost sm" id="alSample">샘플</button>
+            <button type="button" class="btn ghost sm" id="alFromDesk">3사 발주칸에서 가져오기</button>
+            <button type="button" class="btn ghost sm" id="alClear">비우기</button>
+          </div>
+          <div class="msg" id="alMsg" hidden></div>
+          <p class="pf-fine">송장번호가 있는 주문서(네이버·토스 주문 엑셀)를 올리면 그대로 출고 완료 처리됩니다. 3사 발주칸의 대량발주 표는 송장이 비어 있어, 출고 전 점검용으로 쓰시면 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="ss-card-head"><h3>3. 미출고 지각 리스트</h3><span class="chip gray" id="alCount">불러오기 전</span></div>
+        <p class="ss-empty" id="alEmpty">아직 불러온 주문이 없습니다. [샘플]을 눌러 보거나 3사 발주칸에서 가져오세요.</p>
+        <div id="alWrap" class="table-wrap" hidden>
+          <table aria-label="미출고 지각 리스트"><thead><tr><th>상태</th><th>발주번호</th><th>상품</th><th>수량</th><th>마감</th><th>남은·지난 시간</th><th>주문상태</th><th>송장번호</th></tr></thead><tbody id="alBody"></tbody></table>
+        </div>
+        <div class="row-btns">
+          <button type="button" class="btn primary" id="alUrgeKakao">💬 카톡 독촉 문구 복사</button>
+          <button type="button" class="btn ghost" id="alUrgeSms">📱 문자용 짧은 문구 복사</button>
+        </div>
+        <pre class="pf-log" id="alText" hidden></pre>
+        <p class="pf-fine">※ 문구는 복사만 하고 자동으로 보내지 않습니다. 보내기 전 수량·마감 시간을 한 번 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="apply">
     <div class="wrap">
       <div class="sec-head">
@@ -1234,6 +1554,10 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
         <details>
           <summary>3사(쿠팡·스마트스토어·토스쇼핑) 전용 발주칸은 어떻게 쓰나요?</summary>
           <div class="a">로그인 후 <b>[3사 발주칸]</b>에서 마켓을 고르고 <b>대량발주</b>나 <b>상품추가</b>를 선택하세요. <b>양식 다운로드</b>로 각 마켓의 주문서·상품등록 열 구조에 맞춘 CSV를 받아 채우거나, 마켓에서 내려받은 주문·상품 파일을 그대로 올리면 됩니다. 표에서 확인·수정한 뒤 <b>표준 발주서 CSV</b>나 <b>마켓 업로드용 CSV</b>로 내려받으시면 됩니다. 마켓 양식은 판매자센터 개편 때 열 이름이 바뀔 수 있으니, 업로드 전 한 번 대조해 주세요. 실시간 API 자동 연동은 2027년 1월 정식 오픈 이후 순차 지원 예정입니다.</div>
+        </details>
+        <details>
+          <summary>상품 등록·순수익 정산·출고 알람은 어떻게 쓰나요?</summary>
+          <div class="a">로그인 후 세 도구를 바로 쓰실 수 있습니다. <b>④ 원클릭 상품 등록</b>은 농가 상품을 고르고 희망 마진율만 넣으면 쿠팡·스마트스토어·토스쇼핑 권장 판매가와 예상 순수익이 나오고, 3사 일괄등록 CSV와 API 페이로드 미리보기까지 만들어 줍니다. <b>⑤ 실시간 순수익 정산판</b>은 주문·매출 내역을 붙여넣거나 3사 발주칸에서 가져오면 매출·원가·배송비·수수료를 빼 실제 순수익과 실수익률을 마켓별·상품별·오늘/누적까지만 집계합니다. <b>⑥ 출고 마감 지각 알람</b>은 마감이 임박했거나 지난 미송장 주문만 추려 보여주고, 농가에 보낼 카톡·문자 독촉 문구를 복사해 줍니다. 수수료·마감 시각은 직접 고칠 수 있고, 입력값은 서버로 전송되지 않습니다.</div>
         </details>
         <details>
           <summary>반품·무름·파손은 누가 책임지나요?</summary>
@@ -1514,6 +1838,8 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
 <script src="assets/orderdesk-ui.js" defer></script>
 <script src="assets/market-api.js" defer></script>
 <script src="assets/market-api-ui.js" defer></script>
+<script src="assets/seller-suite.js" defer></script>
+<script src="assets/seller-suite-ui.js" defer></script>
 <script src="assets/supabase.js" defer></script>
 <script src="assets/auth.js" defer></script>
 

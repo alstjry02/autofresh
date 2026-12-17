@@ -83,7 +83,7 @@
       card.innerHTML =
         '<div class="gate-ico" aria-hidden="true">🔒</div>' +
         '<h3>회원 전용 실무 도구</h3>' +
-        '<p>무료 회원가입 후 <b>즉시</b> 이용할 수 있습니다. 발주서·송장 변환기, 대량발주 업로드, 웹 시트 에디터, 3사(쿠팡·스마트스토어·토스쇼핑) 전용 발주칸, 수익 계산기 2종, CS 자동 응대까지 전부 무료입니다.</p>' +
+        '<p>무료 회원가입 후 <b>즉시</b> 이용할 수 있습니다. 발주서·송장 변환기, 대량발주 업로드, 웹 시트 에디터, 3사(쿠팡·스마트스토어·토스쇼핑) 전용 발주칸, 원클릭 상품 등록(3사 권장 판매가·일괄등록 CSV), 실시간 순수익 정산판, 출고 마감 지각 알람, 수익 계산기 2종, CS 자동 응대까지 전부 무료입니다.</p>' +
         '<div class="gate-btns">' +
         '<button type="button" class="btn primary" data-open-auth="farm">🚜 농가 회원가입</button>' +
         '<button type="button" class="btn dark" data-open-auth="seller">🛒 셀러 회원가입</button>' +

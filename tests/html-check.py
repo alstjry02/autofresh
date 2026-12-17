@@ -87,14 +87,31 @@ def main():
 
     gated = [s for s in c.sections if s[1]]
     print("✓ 잠금(data-gate) 섹션:", ", ".join(s[0] or "(id없음)" for s in gated))
-    if len(gated) < 4:
+    if len(gated) < 7:
         ok = False
-        print("✗ 잠금 섹션이 4개 미만입니다 (도구 3개 + 발주칸)")
+        print("✗ 잠금 섹션이 7개 미만입니다 (도구 6개 + 발주칸)")
 
     for name in ["pfPlat", "pfMode", "pfWork", "pfApiPane", "pfHead", "pfBody", "desk"]:
         if name not in c.ids:
             ok = False
             print("✗ 발주칸 요소 없음:", name)
+
+    # 셀러 3대 기능(상품 등록 · 순수익 정산판 · 출고 지각 알람)
+    for name in ["listing", "settle", "alarm"]:
+        if name not in c.ids:
+            ok = False
+            print("✗ 새 도구 섹션 없음:", name)
+    for name in ["lgPick", "lgName", "lgCost", "lgMargin", "lgQuote", "lgItems", "lgCsvAll", "lgPayload",
+                 "stInput", "stKpi", "stByMarket", "stByProduct", "stBody", "stFromDesk", "stFeeCoupang",
+                 "alInput", "alBadge", "alBar", "alBody", "alUrgeKakao", "alCutoff"]:
+        if name not in c.ids:
+            ok = False
+            print("✗ 새 도구 요소 없음:", name)
+
+    # 화면에 보이지 않아도 되는 안내용 요소가 비어 있으면 안 되는 곳
+    if "navAlarmBadge" not in c.ids:
+        ok = False
+        print("✗ 상단 지각 배지 없음: navAlarmBadge")
 
     return 0 if ok else 1
 
