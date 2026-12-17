@@ -1,0 +1,2357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오토프레시 AutoFresh — 산지 직송 B2B 자동발주 포털 | 오토툴즈랩</title>
+<meta name="description" content="가입비·예치금 0원, 최소 1건 발주, 100% 모바일. 셀러는 발주서·송장을 한 번에 변환하고, 농가는 쓰시던 발주서 양식 그대로. 상세페이지와 릴스·쇼츠 소스, CS 자동 응대·농가 보상 전달 양식까지 무료 제공.">
+<meta name="theme-color" content="#0BA768">
+<meta property="og:title" content="오토프레시 AutoFresh — 산지 직송 B2B 자동발주 포털">
+<meta property="og:description" content="가입비·예치금 0원 · 최소 1건 발주 · 100% 모바일. 발주서·송장 변환기, 수익 계산기, CS 자동 응대까지 지금 바로 써보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alstjry02.github.io/autofresh/">
+<meta property="og:image" content="https://alstjry02.github.io/autofresh/assets/banner.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="600">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230BA768'/%3E%3Ctext x='16' y='23' font-size='17' text-anchor='middle'%3E%F0%9F%8D%83%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#0BA768;
+  --brand-d:#087A4C;
+  --brand-l:#E8F8F0;
+  --mint:#F4FBF7;
+  --ink:#0F1F19;
+  --ink-2:#33473E;
+  --muted:#6A7C72;
+  --line:#DEEBE4;
+  --sun:#E8912B;
+  --sun-l:#FFF6E5;
+  --danger:#D64545;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--brand-d);text-decoration:none}
+img{max-width:100%}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.03em;font-weight:800}
+p{margin:0}
+button{font-family:inherit}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{width:34px;height:34px;flex:0 0 34px;border-radius:11px;object-fit:cover;display:block;box-shadow:0 4px 10px rgba(11,167,104,.22)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-txt b{font-size:16.5px;letter-spacing:-.04em}
+.brand-txt small{font-size:10.5px;color:var(--muted);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-nav{display:none;gap:22px;align-items:center;font-size:14px;font-weight:600;color:var(--ink-2)}
+.hdr-nav a:hover{color:var(--brand-d)}
+.hdr-cta{background:var(--brand);color:#fff!important;padding:9px 15px;border-radius:999px;font-size:13.5px;box-shadow:0 4px 12px rgba(11,167,104,.25)}
+.switch{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;background:#EFF6F2;border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 auto 10px;max-width:430px;isolation:isolate}
+.switch-glider{position:absolute;z-index:0;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);background:#fff;border-radius:999px;box-shadow:0 2px 8px rgba(15,31,25,.10);transition:transform .28s cubic-bezier(.4,0,.2,1)}
+.switch[data-active="farm"] .switch-glider{transform:translateX(100%)}
+.sw-btn{position:relative;z-index:1;border:0;background:transparent;padding:9px 6px;font-size:14px;font-weight:700;color:var(--muted);border-radius:999px;cursor:pointer;transition:color .2s}
+.sw-btn.is-on{color:var(--brand-d)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(90% 60% at 12% -10%, #E4F9EE 0%, rgba(228,249,238,0) 60%),
+  radial-gradient(80% 50% at 100% 0%, #EFFBF4 0%, rgba(239,251,244,0) 65%),
+  linear-gradient(180deg,#F7FCF9 0%,#FFFFFF 100%);
+  padding:26px 0 22px;border-bottom:1px solid #F0F6F2}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);color:var(--brand-d);font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px rgba(11,167,104,.15)}
+.hero h1{font-size:clamp(24px,6.4vw,42px);line-height:1.34;letter-spacing:-.042em}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.lede{margin-top:14px;color:var(--ink-2);font-size:15px;line-height:1.72;max-width:640px}
+.lede b{color:var(--ink);font-weight:700}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 12px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.pill i{font-style:normal;color:var(--brand)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:12px;padding:13px 18px;font-size:14.5px;font-weight:700;cursor:pointer;transition:transform .12s,box-shadow .2s,background .2s;text-align:center;line-height:1.2}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(11,167,104,.24)}
+.btn.primary:hover{background:#0A9A60}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.btn.ghost:hover{border-color:#BFDCCB;background:#F8FCFA}
+.btn.sm{padding:10px 14px;font-size:13.5px;border-radius:10px}
+.btn.block{width:100%}
+.hero-note{margin-top:13px;font-size:12px;color:var(--muted)}
+.hero-banner{margin:20px 0 0;border-radius:16px;overflow:hidden;border:1px solid #E2F1E9;box-shadow:0 16px 36px rgba(9,80,52,.10);background:#F4FBF7}
+.banner-crop{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden}
+.banner-crop img{position:absolute;left:0;top:0;width:200%;height:auto;max-width:none;display:block}
+@media (min-width:760px){.banner-crop{aspect-ratio:auto}.banner-crop img{position:static;width:100%;height:auto}}
+
+/* ---------- sections ---------- */
+.sec{padding:38px 0;border-bottom:1px solid #F1F6F3;scroll-margin-top:112px}
+.sec-head{max-width:720px;margin-bottom:20px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:5px 10px;border-radius:8px;margin-bottom:10px}
+.tag-seller{background:#EAF3FF;color:#1B62B8}
+.tag-farm{background:var(--sun-l);color:#A5620F}
+.tag-tool{background:var(--brand-l);color:var(--brand-d)}
+.sec h2{font-size:clamp(21px,5.4vw,30px)}
+.sec-head p{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.7}
+
+.grid-2,.grid-3{display:grid;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card.soft{background:var(--mint);border-color:#E3F3EA}
+.card h3{font-size:16.5px;margin-bottom:7px;letter-spacing:-.03em}
+.card h3 .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--brand);color:#fff;font-size:12.5px;margin-right:7px;vertical-align:-2px}
+.card p{font-size:14px;color:var(--ink-2);line-height:1.7}
+.card .meta{margin-top:10px;font-size:12px;color:var(--muted)}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:7px;background:var(--brand-l);color:var(--brand-d);margin:0 4px 4px 0}
+.chip.sun{background:var(--sun-l);color:#A5620F}
+.chip.gray{background:#F1F5F3;color:var(--muted)}
+
+/* roadmap */
+.road{list-style:none;margin:0 0 14px;padding:0;counter-reset:step}
+.road li{position:relative;padding:0 0 18px 44px;counter-increment:step}
+.road li:last-child{padding-bottom:0}
+.road li::before{content:counter(step);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:10px;background:var(--brand-l);color:var(--brand-d);font-weight:800;font-size:13px;display:grid;place-items:center}
+.road li::after{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:linear-gradient(#D8EFE3,#EDF7F1)}
+.road li:last-child::after{display:none}
+.road b{display:block;font-size:14.5px;margin-bottom:2px}
+.road span{font-size:13px;color:var(--muted);line-height:1.6}
+
+.split{display:grid;gap:10px;margin-top:12px}
+.split .box{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.split .box.now{background:#F7FDF9;border-color:#CDEBDA}
+.split .box h4{font-size:13.5px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.split .box ul{margin:0;padding-left:17px;font-size:13px;color:var(--ink-2);line-height:1.75}
+
+/* tools */
+.honest{display:flex;gap:10px;background:#FFFDF4;border:1px solid #F3E6BE;border-radius:14px;padding:13px 14px;font-size:12.8px;color:#6B5620;line-height:1.65;margin-bottom:14px}
+.honest b{color:#4E3E12}
+.tool{padding:0;overflow:hidden}
+.tool-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);background:#FAFDFB}
+.tool-tabs button{border:0;background:transparent;padding:14px 8px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;line-height:1.3}
+.tool-tabs button.is-on{color:var(--brand-d);border-bottom-color:var(--brand);background:#fff}
+.pane{padding:16px}
+.hint{font-size:12.8px;color:var(--muted);line-height:1.65;margin-bottom:10px}
+.hint b{color:var(--ink-2)}
+textarea{width:100%;min-height:132px;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--ink);background:#FCFEFD;resize:vertical}
+textarea:focus{outline:none;border-color:#9FD8BA;box-shadow:0 0 0 4px rgba(11,167,104,.10);background:#fff}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row-btns .btn{flex:1 1 auto}
+.field-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.field{flex:1 1 150px;min-width:0}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
+select,input[type=number],input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236A7C72' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px}
+select:focus,input:focus{outline:none;border-color:#9FD8BA;box-shadow:0 0 0 4px rgba(11,167,104,.10)}
+.radio-row{display:flex;gap:8px;flex-wrap:wrap}
+.radio-row label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:13px;font-weight:600;color:var(--ink-2);background:#fff;cursor:pointer}
+.radio-row input{accent-color:var(--brand);margin:0}
+.radio-row label:has(input:checked){border-color:var(--brand);background:var(--brand-l);color:var(--brand-d)}
+.msg{margin-top:10px;font-size:12.8px;padding:10px 12px;border-radius:10px;line-height:1.6}
+.msg.ok{background:#F0FBF5;border:1px solid #CCEBD9;color:#116B45}
+.msg.warn{background:#FFF8EC;border:1px solid #F2E0BE;color:#8A6316}
+.msg.err{background:#FFF1F1;border:1px solid #F4D2D2;color:#9E2B2B}
+.table-wrap{margin-top:12px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #EDF4F0;vertical-align:top}
+th{background:#F7FBF9;font-weight:700;color:var(--ink-2);font-size:12px;white-space:nowrap;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td{white-space:nowrap;color:var(--ink-2)}
+td.wide{white-space:normal;min-width:170px}
+td[contenteditable]{outline:none;cursor:text}
+td[contenteditable]:focus{background:#FFFCF0;box-shadow:inset 0 0 0 2px #F0C875;border-radius:4px}
+td.ok{color:#0F7A47}
+td.bad{color:var(--danger)}
+.tbl-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.tbl-cap b{color:var(--ink-2)}
+details.mini{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details.mini summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink-2);list-style:none}
+details.mini summary::-webkit-details-marker{display:none}
+details.mini summary::before{content:"▸ ";color:var(--brand)}
+details.mini[open] summary::before{content:"▾ "}
+details.mini .mini-body{font-size:12.5px;color:var(--muted);line-height:1.75;padding-top:8px}
+details.mini code{font-family:var(--mono);background:#F4F9F6;padding:1px 5px;border-radius:5px;font-size:11.5px;color:var(--brand-d)}
+
+/* calculators */
+.calc-grid{display:grid;gap:14px}
+.calc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative}
+.calc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px}
+.calc h3{font-size:16px}
+.calc .sub{font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.6}
+.calc .inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc .inputs .full{grid-column:1/-1}
+.calc .inputs label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.calc .out{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.big{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#F1FBF6,#F9FEFB);border:1px solid #D8F0E3}
+.big .k{font-size:12.5px;font-weight:700;color:var(--brand-d)}
+.big .v{font-size:24px;font-weight:800;letter-spacing:-.04em;color:var(--brand-d);font-variant-numeric:tabular-nums}
+.big .v.neg{color:var(--danger)}
+.calc .lines{margin-top:10px;font-size:13px}
+.calc .lines div{display:flex;justify-content:space-between;gap:12px;padding:6px 2px}
+.calc .lines div+div{border-top:1px solid #F2F7F4}
+.calc .lines .k{color:var(--muted)}
+.calc .lines .v{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.calc .lines .v.neg{color:var(--danger)}
+.calc .verdict{margin-top:12px;font-size:12.8px;line-height:1.65;color:var(--ink-2);background:#F7FBF9;border-left:3px solid var(--brand);border-radius:0 10px 10px 0;padding:10px 12px}
+.calc .verdict.warn{border-left-color:var(--sun);background:#FFFBF2}
+
+/* order import + sheet */
+.seg{display:inline-flex;background:#F1F6F3;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;margin:2px 0 13px;max-width:100%;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 13px;border-radius:999px;font-size:12.8px;font-weight:700;color:var(--muted);cursor:pointer;line-height:1.3}
+.seg button.is-on{background:#fff;color:var(--brand-d);box-shadow:0 1px 5px rgba(15,31,25,.13)}
+.drop{margin-top:10px;border:1.5px dashed #BEDFCD;border-radius:12px;background:#F8FCFA;padding:14px 12px;text-align:center;font-size:12.8px;color:var(--muted);line-height:1.7;cursor:pointer;transition:.15s;overflow-wrap:anywhere}
+.drop b{color:var(--brand-d)}
+.drop:hover{border-color:#9FD8BA;background:#F4FCF8}
+.drop.is-over{border-color:var(--brand);background:#EAF9F1}
+.drop:focus-visible{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(11,167,104,.10)}
+.sheet-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+#ordTableWrap table{min-width:700px}
+td.row-del{padding:6px;text-align:center;white-space:nowrap}
+td.row-del button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;width:27px;height:27px;line-height:1;font-size:15px;cursor:pointer;font-family:inherit}
+td.row-del button:hover{border-color:#F0BDBD;color:var(--danger);background:#FFF6F6}
+
+/* cs auto */
+.cs-form{display:grid;gap:13px}
+.grp-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.cs-form .field-row{margin-top:0}
+.cs-out{display:grid;gap:12px;margin-top:14px}
+.out-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:15px}
+.out-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.out-head h3{font-size:15.5px;line-height:1.35}
+.out-body{margin:0;flex:1;background:#F8FCFA;border:1px dashed #CFE6D9;border-radius:12px;padding:12px;font-family:var(--sans);font-size:12.8px;line-height:1.85;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;max-height:360px;overflow:auto;user-select:text;-webkit-user-select:text}
+.out-body:empty::before{content:"입력 후 [응대 문구 생성]을 눌러주세요.";color:var(--muted)}
+@media (min-width:900px){.cs-out{grid-template-columns:1fr 1fr;align-items:start}}
+
+/* apply */
+.apply-card .tpl{background:#F8FCFA;border:1px dashed #CFE6D9;border-radius:12px;padding:12px;font-family:var(--sans);font-size:12.5px;line-height:1.85;color:var(--ink-2);white-space:pre-wrap;word-break:keep-all;margin:10px 0 0;max-height:260px;overflow:auto;user-select:text}
+.apply-card .contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.fine{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.7}
+
+/* faq */
+.faq{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.faq details{border-bottom:1px solid #EFF5F1}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;padding:15px 44px 15px 16px;font-size:14px;font-weight:700;position:relative;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:19px;font-weight:400;color:var(--brand);transition:transform .2s}
+.faq details[open] summary::after{content:"–"}
+.faq details[open] summary{color:var(--brand-d)}
+.faq .a{padding:0 16px 16px;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+.faq .a b{color:var(--ink)}
+
+/* footer */
+.ftr{background:#0E1A15;color:#C8D8D0;padding:30px 0 96px;font-size:12.5px;line-height:1.85}
+.ftr-brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:16px;margin-bottom:12px}
+.ftr-brand span{font-weight:600;font-size:11.5px;color:#7FA795;letter-spacing:.04em}
+.ftr a{color:#B9E4CE}
+.ftr-line{color:#9DB3A8}
+.ftr-fine{margin-top:14px;color:#78897F;font-size:11.5px;line-height:1.75;max-width:760px}
+
+/* toast + dock */
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,14px);background:#0E1A15;color:#fff;font-size:13px;font-weight:600;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:90;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.dock .btn{flex:1;padding:13px 8px;font-size:14px}
+.dock .btn.primary{flex:1.35}
+
+@media (min-width:640px){
+  .grid-2{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1fr 1fr}
+  .calc-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .hero{padding:44px 0 34px}
+}
+@media (min-width:900px){
+  .hdr-nav{display:flex}
+  .switch{max-width:430px;margin-bottom:12px}
+  .hdr-in{height:64px}
+  .sec{padding:56px 0}
+  .hero-actions .btn{padding:15px 24px;font-size:15px}
+  .dock{display:none}
+  .ftr{padding-bottom:34px}
+  .pane{padding:22px}
+  .calc{padding:22px}
+  .tool-tabs button{padding:16px 10px;font-size:14.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
+
+/* ================= 회원가입 · 로그인 ================= */
+[hidden]{display:none!important}
+.auth-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.auth-bar .btn{padding:9px 12px;font-size:13px;border-radius:10px;white-space:nowrap}
+[data-auth="in"]{display:flex;align-items:center;gap:7px}
+.auth-who{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.auth-who small{display:block;font-size:10.5px;font-weight:600;color:var(--muted)}
+.who-col{display:flex;flex-direction:column;line-height:1.18;min-width:0}
+.who-col small{display:block;max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;font-weight:700;color:#5E7A6D}
+.role-badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap}
+.role-badge.is-farm{background:#E8F6EC;color:#0B7A46;border:1px solid #C7E9D3}
+.role-badge.is-seller{background:#EEF3FF;color:#2B4EA2;border:1px solid #D3DFFF}
+.hero-signup{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.hero-signup .lbl{width:100%;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.hero-signup .btn{padding:11px 15px;font-size:13.5px}
+
+/* 도구 잠금 */
+.gate-card{display:none;text-align:center;background:linear-gradient(180deg,#F1FBF6,#fff);border:1px solid #C9EBDA;border-radius:20px;padding:26px 20px;margin:6px 0 20px;box-shadow:0 14px 34px rgba(11,167,104,.10)}
+.is-locked .gate-card{display:block}
+.gate-ico{font-size:26px;line-height:1}
+.gate-card h3{margin:9px 0 6px;font-size:19px;letter-spacing:-.03em}
+.gate-card p{font-size:14px;color:var(--ink-2);max-width:560px;margin:0 auto;line-height:1.65}
+.gate-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 10px}
+.gate-btns .btn{padding:11px 15px;font-size:13.5px}
+.gate-fine{font-size:12px!important;color:var(--muted)!important;margin-top:6px!important}
+body.auth-pending .gate-body,body.gate-locked .gate-body{display:none}
+
+/* 모달 */
+.auth-modal{position:fixed;inset:0;z-index:120;background:rgba(8,20,15,.52);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto}
+.auth-sheet{background:#fff;width:100%;max-width:520px;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);margin:auto;overflow:hidden}
+.auth-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+.auth-head b{font-size:16.5px;letter-spacing:-.03em}
+.auth-head span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.auth-x{border:0;background:#F1F5F3;width:34px;height:34px;flex:0 0 34px;border-radius:50%;font-size:15px;font-weight:800;color:var(--ink-2);cursor:pointer}
+.auth-tabs{display:flex;gap:4px;margin:14px 18px 0;background:#F1F7F4;border-radius:999px;padding:4px}
+.auth-tabs button{flex:1;border:0;background:transparent;padding:9px 4px;font-weight:800;font-size:13.5px;color:var(--muted);border-radius:999px;cursor:pointer;font-family:inherit}
+.auth-tabs button.is-on{background:#fff;color:var(--brand-d);box-shadow:0 2px 8px rgba(15,31,25,.10)}
+.auth-body{padding:16px 18px 20px}
+.role-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.role-tabs button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 8px;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink-2);font-family:inherit}
+.role-tabs button.is-on{border-color:var(--brand);background:#F1FBF6;color:var(--brand-d);box-shadow:0 6px 14px rgba(11,167,104,.14)}
+#roleHint{font-size:12.5px;color:var(--ink-2);background:#F7FAF8;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 14px;line-height:1.6}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frm .full{grid-column:1/-1}
+.frm label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.frm input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:14.5px;background:#fff;color:var(--ink);font-family:inherit}
+.frm input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,167,104,.14)}
+.frm input.is-bad{border-color:#E0574A;background:#FFF7F6}
+.frm .hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+.agree{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);margin:14px 0 4px;line-height:1.55}
+.agree input{margin-top:2px;width:17px;height:17px;flex:0 0 17px}
+.auth-msg{display:none;font-size:13px;font-weight:700;border-radius:11px;padding:10px 12px;margin:12px 0 0;line-height:1.5}
+.auth-msg.show{display:block}
+.auth-msg.err{background:#FFF1EF;color:#B4362A;border:1px solid #F5CFC9}
+.auth-msg.info{background:#EFF7FF;color:#22557F;border:1px solid #CDE4F7}
+.auth-msg.ok{background:#EFFAF3;color:#0B7A46;border:1px solid #C7E9D3}
+.auth-submit{width:100%;margin-top:12px}
+.auth-fine{font-size:11.5px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+body.auth-modal-open{overflow:hidden}
+/* ================= 마스터 관리자 ================= */
+.role-badge.is-admin{background:linear-gradient(135deg,#FFF6DC,#FFE7A6);color:#7A4E00;border:1px solid #F0D488}
+.auth-bar .btn.admin-btn{background:#16241D;color:#FFE7A6;border:1px solid #16241D}
+.auth-bar .btn.admin-btn:hover{background:#22362C}
+.frm select{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:14.5px;background:#fff;color:var(--ink);font-family:inherit;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#7A8C83 50%),linear-gradient(135deg,#7A8C83 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.frm select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,167,104,.14)}
+.frm select.is-bad{border-color:#E0574A;background-color:#FFF7F6}
+.master-note{font-size:12px;color:#6B4B00;background:#FFF9E9;border:1px solid #F2DFA6;border-radius:12px;padding:10px 12px;margin:0 0 12px;line-height:1.6}
+.master-note b{color:#7A4E00}
+.master-hint{display:none;font-size:12px;font-weight:700;color:#7A4E00;background:#FFF6DC;border:1px solid #F0D488;border-radius:10px;padding:8px 10px;margin-top:6px}
+.master-hint.on{display:block}
+
+.admin-modal{position:fixed;inset:0;z-index:130;background:rgba(8,20,15,.58);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto}
+.admin-sheet{background:#F7FAF8;width:100%;max-width:1100px;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.32);margin:auto;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 28px)}
+.admin-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 18px 12px;background:#fff;border-bottom:1px solid var(--line)}
+.admin-head b{font-size:16.5px;letter-spacing:-.03em}
+.admin-head span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
+.admin-head-acts{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.admin-head-acts .btn{padding:8px 11px;font-size:12.5px;white-space:nowrap}
+.admin-body{padding:14px 18px 20px;overflow:auto}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat span{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:2px}
+.stat b{font-size:23px;letter-spacing:-.03em;line-height:1.1}
+.stat.is-farm{border-color:#C7E9D3;background:linear-gradient(180deg,#F3FBF6,#fff)}
+.stat.is-seller{border-color:#D3DFFF;background:linear-gradient(180deg,#F4F7FF,#fff)}
+.admin-tools{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 11px;align-items:center}
+.admin-search{flex:1 1 230px;min-width:180px;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13.5px;font-family:inherit;background:#fff;color:var(--ink)}
+.admin-search:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,167,104,.14)}
+.seg{display:flex;gap:3px;background:#E9F0EC;border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 11px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit;white-space:nowrap}
+.seg button.is-on{background:#fff;color:var(--brand-d);box-shadow:0 2px 7px rgba(15,31,25,.12)}
+.admin-table-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto;max-height:58vh}
+table.members{width:100%;border-collapse:collapse;font-size:12.5px;min-width:940px}
+table.members thead th{position:sticky;top:0;z-index:1;background:#F2F8F5;text-align:left;font-size:11.5px;font-weight:800;color:var(--muted);padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.members td{padding:10px 9px;border-bottom:1px solid #EEF3F0;color:var(--ink-2);vertical-align:middle;white-space:nowrap}
+table.members tr:last-child td{border-bottom:0}
+table.members tbody tr:hover{background:#FAFDFB}
+table.members .nm{font-weight:800;color:var(--ink)}
+table.members .mono{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+table.members .badge{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+table.members .badge.b-farm{background:#E8F6EC;color:#0B7A46;border:1px solid #C7E9D3}
+table.members .badge.b-seller{background:#EEF3FF;color:#2B4EA2;border:1px solid #D3DFFF}
+table.members .badge.b-admin{background:linear-gradient(135deg,#FFF6DC,#FFE7A6);color:#7A4E00;border:1px solid #F0D488}
+table.members .badge.b-active{background:#EFFAF3;color:#0B7A46;border:1px solid #C7E9D3}
+table.members .badge.b-susp{background:#FFF1EF;color:#B4362A;border:1px solid #F5CFC9}
+table.members .btn.xs{padding:6px 10px;font-size:11.5px;border-radius:9px;font-weight:800}
+table.members .btn.xs.suspend{background:#FFF1EF;color:#B4362A;border:1px solid #F5CFC9}
+table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #C7E9D3}
+.admin-empty{font-size:13px;color:var(--muted);text-align:center;padding:26px 10px;margin:0}
+.admin-fine{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+
+/* ================= 마이페이지 ================= */
+.auth-bar .btn.me-btn{background:#F1F7F4;color:var(--brand-d);border:1px solid #CFE6DA}
+.auth-bar .btn.me-btn:hover{background:#E4F2EA}
+.auth-bar .btn.me-btn .ico{font-size:13px}
+.me-modal{position:fixed;inset:0;z-index:125;background:rgba(8,20,15,.56);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto}
+.me-sheet{background:#fff;width:100%;max-width:560px;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.32);margin:auto;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 28px)}
+.me-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line);background:#fff}
+.me-head b{font-size:16.5px;letter-spacing:-.03em}
+.me-head span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
+.me-body{padding:14px 18px 20px;overflow:auto}
+.me-sec{margin:0 0 15px;padding:0 0 15px;border-bottom:1px dashed var(--line)}
+.me-sec:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.me-sec h4{margin:0 0 10px;font-size:13.5px;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+.me-sec h4 em{font-style:normal;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#EEF3F0;color:#5E7A6D;border:1px solid #E1EBE5}
+.me-sec h4 em.is-edit{background:#EFFAF3;color:#0B7A46;border:1px solid #C7E9D3}
+.me-list{margin:0;padding:0;display:grid;gap:1px;background:#EEF3F0;border:1px solid #EEF3F0;border-radius:14px;overflow:hidden}
+.me-list>div{display:grid;grid-template-columns:132px 1fr;gap:10px;background:#fff;padding:10px 13px;align-items:center}
+.me-list dt{font-size:12px;font-weight:800;color:var(--muted);margin:0}
+.me-list dd{margin:0;font-size:13.5px;font-weight:700;color:var(--ink);word-break:break-all}
+.me-list dd.is-active{color:#0B7A46}
+.me-list dd.is-susp{color:#B4362A}
+.me-fine{font-size:11.5px;color:var(--muted);line-height:1.7;margin:10px 0 0}
+.me-fine a{color:var(--brand-d);font-weight:800}
+.me-submit{width:100%;margin-top:10px}
+
+@media (max-width:640px){
+  .hdr-in{height:auto;min-height:56px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px;row-gap:6px}
+  .brand-txt small{display:none}
+  .brand-txt b{font-size:14.5px}
+  .brand-txt b span{display:none}
+  .auth-bar{gap:4px;flex:0 1 auto;min-width:0;justify-content:flex-end}
+  .auth-bar .btn{padding:7px 9px;font-size:12px;border-radius:9px}
+  .auth-bar .hdr-farm-btn{display:none}
+  #authBar [data-auth="in"]{flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:100%}
+  .auth-who{font-size:12px;max-width:100%}
+  .role-badge{font-size:10px;padding:3px 7px}
+  .admin-sheet{max-height:calc(100vh - 16px)}
+  .admin-head{flex-wrap:wrap}
+  .admin-head-acts{width:100%;justify-content:flex-end}
+  .admin-stats{gap:6px}
+  .stat{padding:10px 10px}
+  .stat b{font-size:19px}
+  .stat span{font-size:10.5px}
+  .admin-tools{gap:6px}
+  .admin-search{flex:1 1 100%}
+  .seg button{padding:7px 9px;font-size:12px}
+  .frm{grid-template-columns:1fr}
+  .auth-modal{padding:0}
+  .auth-sheet{border-radius:0;min-height:100%}
+  .me-modal{padding:0}
+  .me-sheet{border-radius:0;min-height:100%;max-height:none}
+  .me-body{padding:13px 14px 20px}
+  .me-list>div{grid-template-columns:104px 1fr;padding:9px 11px}
+  .me-list dt{font-size:11.5px}
+  .me-list dd{font-size:13px}
+  .who-col small{max-width:96px;font-size:10px}
+}
+</style>
+</head>
+<body class="auth-pending">
+<header class="hdr" id="top">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="오토프레시 홈">
+      <img class="brand-mark" src="assets/logo-192.png" width="34" height="34" alt="오토프레시 로고">
+      <span class="brand-txt"><b>오토프레시 <span style="font-weight:600;color:#7A8C83;font-size:11px;letter-spacing:0">AutoFresh</span></b><small>오토툴즈랩 커머스 자동화 계열사</small></span>
+    </a>
+    <nav class="hdr-nav" aria-label="주요 메뉴">
+      <a href="#tools">회원 전용 도구</a>
+      <a href="#calc">수익 계산기</a>
+      <a href="#cs">CS 자동 응대</a>
+      <a href="#faq">FAQ</a>
+      <a href="#apply" class="hdr-cta">입점 문의</a>
+    </nav>
+    <div class="auth-bar" id="authBar">
+      <div data-auth="out" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn ghost sm" data-open-auth="login">🔐 로그인</button>
+        <button type="button" class="btn ghost sm hdr-farm-btn" data-open-auth="farm">🚜 농가 회원가입</button>
+        <button type="button" class="btn primary sm" data-open-auth="seller">🛒 셀러 회원가입</button>
+      </div>
+      <div data-auth="in" hidden>
+        <span class="auth-who"><span class="who-col"><b id="authName">회원</b><small id="authCompany" hidden></small></span><span class="role-badge is-seller" id="authRole">셀러 회원</span></span>
+        <button type="button" class="btn dark sm admin-btn" id="adminOpen" hidden>📊 회원 관리</button>
+        <button type="button" class="btn me-btn sm" id="meOpen" aria-label="마이페이지"><span class="ico" aria-hidden="true">👤</span><span class="lbl">마이페이지</span></button>
+        <button type="button" class="btn ghost sm" id="authLogout">로그아웃</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="switch" role="tablist" aria-label="셀러 화면과 농가 화면 전환" data-active="seller">
+      <span class="switch-glider" aria-hidden="true"></span>
+      <button class="sw-btn is-on" role="tab" aria-selected="true" data-view="seller">🏪 셀러로 보기</button>
+      <button class="sw-btn" role="tab" aria-selected="false" data-view="farm">🌱 농가로 보기</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div data-v="seller">
+        <p class="eyebrow"><span class="dot"></span> 산지 직송 B2B 자동발주 포털</p>
+        <h1>사장님은 판매에만<br>집중하실 수 있도록<br><em>우리가 돕겠습니다.</em></h1>
+        <p class="lede">재고도, 초기 투자도 없이 산지에서 손님에게 바로 갑니다. 셀러가 받은 주문은 <b>농가 표준 발주서 한 장</b>으로 바뀌고, 농가가 올린 송장은 <b>스마트스토어·쿠팡 일괄등록 양식</b>으로 정리됩니다. 상품만 받는 게 아니라 <b>상세페이지와 릴스·쇼츠 소스까지 무료</b>로 드립니다.</p>
+        <div class="pills">
+          <span class="pill"><i>✓</i> 가입비·예치금 0원</span>
+          <span class="pill"><i>✓</i> 최소 1건 발주</span>
+          <span class="pill"><i>✓</i> 100% 모바일 대응</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#apply">셀러 입점 문의</a>
+          <a class="btn ghost" href="#tools">발주·송장 변환기 써보기 →</a>
+        </div>
+        <div class="hero-signup" data-auth="out">
+          <span class="lbl">무료 회원가입하면 실무 도구 6개가 바로 열립니다</span>
+          <button type="button" class="btn dark" data-open-auth="seller">🛒 셀러 회원가입</button>
+          <button type="button" class="btn ghost" data-open-auth="farm">🚜 농가 회원가입</button>
+          <button type="button" class="btn ghost" data-open-auth="login">🔐 로그인</button>
+        </div>
+        <p class="hero-note">가입비·예치금은 0원이지만, 실제 발주 시 상품 대금과 택배비는 발생합니다.</p>
+      </div>
+
+      <div data-v="farm" hidden>
+        <p class="eyebrow"><span class="dot"></span> 산지 직송 B2B 자동발주 포털</p>
+        <h1>자식 같은 농·수산물<br>키우느라 힘드시죠?<br><em>우리가 그 짐 나눠 들어 드리겠습니다.</em></h1>
+        <p class="lede">여러 셀러의 주문이 와도 <b>사장님이 원래 쓰시던 발주서 양식 하나</b>로 통일해 드립니다. 수확 사진만 보내주시면 <b>트렌드형 상세페이지와 릴스·쇼츠 소스</b>를 무료로 만들어 드리고, 공판장에 내는 것보다 <b>직송이 얼마나 남는지</b> 숫자로 먼저 보여드립니다.</p>
+        <div class="pills">
+          <span class="pill"><i>✓</i> 가입비·예치금 0원</span>
+          <span class="pill"><i>✓</i> 최소 1건 발주</span>
+          <span class="pill"><i>✓</i> 100% 모바일 대응</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#apply">농가 입점 문의</a>
+          <a class="btn ghost" href="#calc-farm">공판장 vs 직송 계산기 →</a>
+        </div>
+        <div class="hero-signup" data-auth="out">
+          <span class="lbl">무료 회원가입하면 실적 계산기·발주 도구가 바로 열립니다</span>
+          <button type="button" class="btn dark" data-open-auth="farm">🚜 농가 회원가입</button>
+          <button type="button" class="btn ghost" data-open-auth="seller">🛒 셀러 회원가입</button>
+          <button type="button" class="btn ghost" data-open-auth="login">🔐 로그인</button>
+        </div>
+        <p class="hero-note">가입비·예치금은 0원이며, 출고·정산 조건은 상담 후 계약서에 확정합니다.</p>
+      </div>
+
+      <figure class="hero-banner">
+        <div class="banner-crop">
+          <img src="assets/banner.png" width="1600" height="600" alt="오토프레시 — 발주는 자동으로, 송장은 한 번에. 농가 발주서 양식 그대로, 상세페이지까지 무료. 가입비·예치금 0원, 최소 1건 발주, 100% 모바일.">
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= SELLER ================= -->
+  <section class="sec" id="seller" data-v="seller">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag tag-seller">셀러용</span>
+        <h2>주문 받는 일에만 집중하세요.<br>나머지 반복 작업은 도구가 합니다.</h2>
+        <p>발주서 만들기, 송장 옮겨 적기, 상세페이지 만들기 — 산지 직송 셀러가 매일 쓰는 시간입니다. 오토프레시는 이 반복을 줄이는 쪽으로 설계했습니다.</p>
+      </div>
+
+      <ol class="road">
+        <li><b>주문 접수</b><span>스마트스토어·쿠팡·자체몰에서 주문을 받습니다.</span></li>
+        <li><b>발주서 변환</b><span>주문 내역을 붙여넣거나 엑셀 파일을 올리면 농가 표준 발주서 CSV로 한 번에 변환됩니다. 표에 직접 입력해도 됩니다. (무료 회원가입 후 도구로 가능)</span></li>
+        <li><b>농가 출고</b><span>농가가 발주서 그대로 출고하고, 택배사·송장번호를 남깁니다.</span></li>
+        <li><b>송장 일괄 등록</b><span>송장 목록을 스마트스토어·쿠팡 일괄등록 양식으로 변환해 업로드합니다. (무료 회원가입 후 도구로 가능)</span></li>
+        <li><b>클레임 대응</b><span>무름·파손·지연 문의가 오면 고객 답변과 농가 보상 요청서를 자동으로 만들어 보냅니다. (무료 회원가입 후 도구로 가능)</span></li>
+      </ol>
+
+      <div class="split">
+        <div class="box now">
+          <h4>✅ 지금 바로 되는 것</h4>
+          <ul>
+            <li>발주서 · 송장 CSV 변환 (무료 회원가입 후 이용 · 서버 전송 없음)</li>
+            <li>건당 순수익 · 권장 판매가 계산</li>
+            <li>클레임 응대 답변 · 농가 보상 전달 양식 자동 생성</li>
+            <li>휴대폰만으로 발주·송장 파일 만들기</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>🛠 입점 후 단계적으로</h4>
+          <ul>
+            <li>스마트스토어·쿠팡 주문 수집 자동화</li>
+            <li>농가 표준 양식으로 발주 자동 발송</li>
+            <li>출고 송장 회신 · 정산 대조 자동화</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">* 자동 연동은 입점 협의 후 순차 적용되며, 그 전까지는 위 무료 도구로 같은 결과를 만들 수 있습니다. 지원 범위는 계약 전에 문서로 확정합니다.</p>
+
+      <div class="grid-3" style="margin-top:16px">
+        <article class="card">
+          <h3><span class="num">1</span>상품 공급</h3>
+          <p>산지 농가의 시즌 품목을 소량·단건으로 공급받습니다. 재고를 쌓지 않고 주문이 들어온 만큼만 발주합니다.</p>
+        </article>
+        <article class="card">
+          <h3><span class="num">2</span>상세페이지 + 릴스·쇼츠 소스</h3>
+          <p>트렌드형 상세페이지와 릴스·쇼츠용 영상 소스를 <b>무료로</b> 제공합니다. 내 채널에 올릴 소재를 따로 만들 필요가 없습니다.</p>
+          <p class="meta">첫 상품 기준 · 원본 사진 제공 시 · 수정 범위는 협의</p>
+        </article>
+        <article class="card">
+          <h3><span class="num">3</span>투명 공개 원칙</h3>
+          <p>당일출고율, CS·클레임 건수를 감추지 않고 매월 그대로 공유합니다. 좋은 숫자만 골라 보여드리지 않습니다.</p>
+          <p class="meta">공개 항목·주기는 입점 시 합의해 문서화</p>
+        </article>
+      </div>
+
+      <div class="card soft" style="margin-top:12px">
+        <h3 style="display:flex;align-items:center;gap:9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0BA768" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>스마트폰 100% 대응</h3>
+        <p>PC가 없어도 됩니다. 발주서 붙여넣기, 송장 변환, CSV 저장까지 전부 휴대폰 브라우저에서 끝납니다. 표와 계산기는 화면 폭에 맞춰 다시 배치됩니다.</p>
+      </div>
+
+      <div class="card soft" style="margin-top:12px">
+        <h3>💬 CS 자동 응대 · 농가 보상 전달 양식 자동 생성</h3>
+        <p>무름·변질, 박스 파손, 수량·중량 부족, 배송 지연, 단순 변심 — 클레임 한 건이 들어오면 <b>고객에게 보낼 1차 답변</b>과 <b>농가에 보낼 보상·재발송 요청서</b>가 동시에 만들어집니다. 매번 문구를 처음부터 쓰지 않아도 되고, 농가와 주고받는 기준도 같은 양식으로 남습니다.</p>
+        <p class="meta">무료 회원가입 후 이용 · 입력값은 서버로 전송되지 않음 · <a href="#cs">CS 자동 응대 써보기 →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FARM ================= -->
+  <section class="sec" id="farm" data-v="farm" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag tag-farm">농가용</span>
+        <h2>새로 배울 것 없이,<br>지금 쓰시는 방식 그대로 시작합니다.</h2>
+        <p>발주서 양식 바꾸지 마세요. 프로그램 설치하지 마세요. 사장님이 이미 하고 계신 일에 셀러 주문만 얹어 드립니다.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3><span class="num">1</span>사장님 발주서 양식 그대로</h3>
+          <p>여러 셀러가 제각각 보내던 주문이 <b>사장님이 원래 쓰시던 발주서 양식 하나</b>로 통일됩니다. 엑셀 열 이름과 순서를 입점할 때 한 번 맞춰 두면, 그 뒤로는 같은 모양으로만 받으십니다.</p>
+          <p class="meta">기존 양식 파일을 보내주시면 그 양식에 맞춰 드립니다</p>
+        </article>
+        <article class="card">
+          <h3><span class="num">2</span>수확 사진 → 상세페이지·릴스</h3>
+          <p>밭에서 찍은 수확 사진만 보내주시면 <b>트렌드형 상세페이지와 릴스·쇼츠 영상 소스</b>를 무료로 만들어 드립니다. 사진 촬영·편집·모델 섭외는 필요 없습니다.</p>
+          <p class="meta">품목별 첫 제작 무료 · 원본 사진 필요</p>
+        </article>
+        <article class="card">
+          <h3><span class="num">3</span>공판장 vs 직송, 숫자로 먼저</h3>
+          <p>공판장 경락가에서 수수료·하역·운임을 빼면 얼마가 남는지, 직송은 박스·택배비를 빼면 얼마가 남는지 <b>같은 기준으로</b> 비교해 드립니다. 정산 조건도 계약 전에 확정합니다.</p>
+          <p class="meta">아래 계산기로 직접 확인해 보세요</p>
+        </article>
+      </div>
+
+      <div class="card soft" style="margin-top:12px">
+        <h3>🤝 정산은 '확정'으로</h3>
+        <p>납품 단가, 등급 기준, 박스·택배비 부담 주체, 반품·무름 처리 기준, 정산 주기 — 다섯 가지를 계약 전에 문서로 정하고 시작합니다. 나중에 말이 달라지는 일을 만들지 않기 위해서입니다.</p>
+      </div>
+
+      <div class="card soft" style="margin-top:12px">
+        <h3>💬 클레임은 정리된 양식으로 받으십니다</h3>
+        <p>셀러가 클레임을 접수하면 고객 사진과 증상, 요청 처리가 정리된 <b>보상·재발송 요청서</b>가 자동으로 만들어져 카카오톡이나 메일로 전달됩니다. 전화로 상황을 처음부터 다시 설명하실 일이 줄어듭니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOOL 1 ================= -->
+  <section class="sec" id="tools" data-gate>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag tag-tool">무료 도구 ①</span>
+        <h2>발주서 · 송장 변환기</h2>
+        <p>주문 내역을 붙여넣으면 농가 표준 발주서로, 택배 목록을 붙여넣으면 스마트스토어·쿠팡 송장등록용 CSV로 바꿔 드립니다. 파일은 내 브라우저에서만 만들어지고 서버로 전송되지 않습니다.</p>
+      </div>
+
+      <div class="honest">
+        <span aria-hidden="true">ℹ️</span>
+        <div><b>작동 예시 안내</b> — 이 도구는 입력한 값으로 실제 변환·계산이 되는 웹툴입니다. '샘플 불러오기'의 주문·송장 데이터는 형식을 보여드리기 위한 가상 예시이며, 실제 주문이나 실적이 아닙니다.</div>
+      </div>
+
+      <div class="card tool">
+        <div class="tool-tabs" role="tablist" aria-label="변환 도구 선택">
+          <button role="tab" id="tab-order" aria-selected="true" aria-controls="pane-order" class="is-on" data-tab="order">셀러 → 농가 발주서</button>
+          <button role="tab" id="tab-track" aria-selected="false" aria-controls="pane-track" data-tab="track">농가 → 셀러 송장</button>
+        </div>
+
+        <!-- ORDER -->
+        <div class="pane" id="pane-order" role="tabpanel" aria-labelledby="tab-order">
+          <p class="hint">세 가지 방법 중 편한 것으로 시작하세요 — ① 엑셀 파일 업로드 ② 주문 내역 붙여넣기 ③ 표에 직접 입력. 머리글이 있으면 자동으로 알아보고, 없으면 <b>수취인 · 연락처 · 주소 · 상품 · 수량</b> 순서로 읽습니다. 탭·쉼표·세로막대(|) 모두 인식하고, 결과는 <b>AF-YYMMDD-001</b> 형식 발주서로 정리됩니다.</p>
+          <div class="seg" role="tablist" aria-label="발주 입력 방법">
+            <button type="button" class="is-on" role="tab" aria-selected="true" data-mode="import">📄 붙여넣기·파일</button>
+            <button type="button" role="tab" aria-selected="false" data-mode="sheet">🧮 웹 시트로 직접 입력</button>
+          </div>
+          <div id="ordModeImport">
+          <label for="ordInput" style="font-size:12px;font-weight:700;color:var(--muted)">주문 내역 붙여넣기</label>
+          <textarea id="ordInput" spellcheck="false" placeholder="수취인&#9;연락처&#9;주소&#9;상품&#9;수량&#10;김민수&#9;010-0000-0001&#9;서울 강남구 테헤란로 1, 101동 101호&#9;제주 노지감귤 3kg (가정용)&#9;2"></textarea>
+          <div class="row-btns">
+            <button class="btn ghost sm" id="ordSample" type="button">샘플 불러오기</button>
+            <button class="btn ghost sm" id="ordClear" type="button">초기화</button>
+            <button class="btn primary sm" id="ordRun" type="button">변환하기</button>
+          </div>
+          <div class="row-btns" style="margin-top:8px">
+            <button class="btn ghost sm" id="ordTpl" type="button">📥 대량발주 표준 양식 다운로드 (.csv)</button>
+          </div>
+          <div class="drop" id="ordDrop" tabindex="0" role="button" aria-label="발주 파일 업로드: CSV·TSV·TXT 파일을 끌어다 놓거나 눌러서 선택하세요">
+            <b>📤 발주 파일 업로드</b> — CSV · TSV · TXT 파일을 여기에 끌어다 놓거나, 이 칸을 눌러 선택하세요.<br>
+            엑셀에서 <b>‘CSV UTF-8’</b> 또는 <b>‘CSV(쉼표로 분리)’</b>로 저장한 파일 그대로 됩니다. EUC-KR로 저장해도 자동으로 알아봅니다.
+            <div id="ordFile" style="margin-top:7px;font-weight:700;color:var(--brand-d);display:none"></div>
+          </div>
+          <input type="file" id="ordFileInput" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+          </div>
+
+          <div id="ordModeSheet" hidden>
+            <p class="hint">표의 칸을 눌러 바로 입력하세요. <b>탭</b>은 다음 칸, <b>Enter</b>는 아래 칸으로 이동합니다. 수취인 · 주소 · 상품이 모두 채워지면 발주번호가 자동으로 붙습니다.</p>
+            <div class="sheet-bar">
+              <button class="btn ghost sm" id="ordAdd1" type="button">+ 행 추가</button>
+              <button class="btn ghost sm" id="ordAdd5" type="button">+ 5행 추가</button>
+              <button class="btn ghost sm" id="ordRowsClear" type="button">전체 비우기</button>
+            </div>
+          </div>
+
+          <div class="msg" id="ordMsg" hidden></div>
+
+          <div id="ordTableWrap" class="table-wrap" hidden>
+            <table aria-label="변환된 발주서 미리보기">
+              <thead><tr>
+                <th>발주번호</th><th>수취인</th><th>연락처</th><th>우편번호</th><th>주소</th><th>상품</th><th>수량</th><th>요청사항</th><th aria-label="행 삭제"></th>
+              </tr></thead>
+              <tbody id="ordBody"></tbody>
+            </table>
+          </div>
+          <div class="tbl-cap" id="ordCap" hidden>
+            <span id="ordCount">—</span>
+            <span>칸을 눌러 수정 · 탭으로 이동 · 옆으로 넘기면 전체 열</span>
+          </div>
+          <div class="row-btns" id="ordDlWrap" hidden>
+            <button class="btn dark" id="ordDl" type="button">발주서 CSV 다운로드 (UTF-8 BOM · 엑셀 호환)</button>
+            <button class="btn primary" id="ordCopy" type="button">카카오톡 발주 문구 복사</button>
+          </div>
+
+          <details class="mini">
+            <summary>지원하는 형식 · 파일 업로드 · 출력 열</summary>
+            <div class="mini-body">
+              인식하는 머리글: <code>주문번호</code> <code>수취인</code>·<code>받는분</code> <code>연락처</code>·<code>전화</code> <code>우편번호</code> <code>주소</code> <code>상품</code>·<code>품목</code> <code>수량</code> <code>요청사항</code>·<code>배송메시지</code><br>
+              파일 업로드: <code>CSV</code> <code>TSV</code> <code>TXT</code> — UTF-8·EUC-KR을 자동으로 구분하고, 머리글이 있으면 열 순서를 알아서 맞춥니다(3MB 이하 권장). 엑셀에서 ‘CSV UTF-8’로 저장한 파일 그대로 올리시면 됩니다.<br>
+              출력 열: <code>발주번호</code> <code>발주일</code> <code>수취인</code> <code>연락처</code> <code>우편번호</code> <code>주소</code> <code>상품</code> <code>수량</code> <code>요청사항</code><br>
+              발주번호는 <code>AF-YYMMDD-001</code> 형식으로 자동 부여되며, 수취인·주소·상품이 비어 있는 행은 다운로드에서 제외됩니다.
+            </div>
+          </details>
+        </div>
+
+        <!-- TRACKING -->
+        <div class="pane" id="pane-track" role="tabpanel" aria-labelledby="tab-track" hidden>
+          <p class="hint">택배사와 송장번호를 붙여넣으면 플랫폼 일괄등록용 CSV로 바꿔 드립니다. <b>주문번호 · 택배사 · 송장번호</b> 순서로 읽고, 상품주문번호가 있으면 4번째 열로 함께 인식합니다.</p>
+          <label for="trkInput" style="font-size:12px;font-weight:700;color:var(--muted)">송장 목록 붙여넣기</label>
+          <textarea id="trkInput" spellcheck="false" placeholder="주문번호&#9;택배사&#9;송장번호&#10;202612170001&#9;CJ대한통운&#9;123456789012"></textarea>
+          <div class="field-row">
+            <div class="field" style="flex:1 1 100%">
+              <label>출력 양식</label>
+              <div class="radio-row">
+                <label><input type="radio" name="trkPlat" value="smartstore" checked> 네이버 스마트스토어</label>
+                <label><input type="radio" name="trkPlat" value="coupang"> 쿠팡</label>
+              </div>
+            </div>
+            <div class="field" style="flex:1 1 200px">
+              <label for="trkCourier">택배사가 비어 있을 때 채울 값</label>
+              <select id="trkCourier">
+                <option value="">채우지 않음</option>
+                <option>CJ대한통운</option><option>한진택배</option><option>롯데택배</option>
+                <option>우체국택배</option><option>로젠택배</option><option>GS25 편의점택배</option>
+                <option>CU 편의점택배</option><option>경동택배</option><option>대신택배</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-btns">
+            <button class="btn ghost sm" id="trkSample" type="button">샘플 불러오기</button>
+            <button class="btn ghost sm" id="trkClear" type="button">초기화</button>
+            <button class="btn primary sm" id="trkRun" type="button">변환하기</button>
+          </div>
+          <div class="msg" id="trkMsg" hidden></div>
+
+          <div id="trkTableWrap" class="table-wrap" hidden>
+            <table aria-label="변환된 송장 미리보기">
+              <thead id="trkHead"></thead>
+              <tbody id="trkBody"></tbody>
+            </table>
+          </div>
+          <div class="tbl-cap" id="trkCap" hidden>
+            <span id="trkCount">—</span>
+            <span>칸을 눌러 수정 · 옆으로 넘기면 전체 열</span>
+          </div>
+          <div class="row-btns" id="trkDlWrap" hidden>
+            <button class="btn dark block" id="trkDl" type="button">송장 CSV 다운로드 (UTF-8 BOM)</button>
+          </div>
+
+          <details class="mini">
+            <summary>플랫폼별 양식 안내 (꼭 읽어주세요)</summary>
+            <div class="mini-body">
+              <b>스마트스토어</b> — <code>주문번호</code> <code>상품주문번호</code> <code>택배사</code> <code>송장번호</code> 순서로 내보냅니다. 실제 업로드 전에 판매자센터에서 받은 <b>대량배송처리 양식</b>과 열 순서를 한 번 대조해 주세요.<br>
+              <b>쿠팡</b> — <code>주문번호</code> <code>택배사</code> <code>송장번호</code> 순서로 내보냅니다. 쿠팡 양식은 택배사를 <b>코드</b>로 받는 경우가 있으니, WING에서 내려받은 양식의 코드표를 확인해 택배사 열을 맞춰 주세요.<br>
+              송장번호는 하이픈을 뺀 숫자 8~14자리를 권장합니다. 형식이 다른 행은 표에서 빨간색으로 표시됩니다.
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOOL 2 ================= -->
+  <section class="sec" id="calc" data-gate>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag tag-tool">무료 도구 ②</span>
+        <h2>수익 계산기 2종</h2>
+        <p>숫자를 바꾸면 결과가 바로 바뀝니다. 계산식은 화면에 그대로 적어 두었으니 직접 검산해 보셔도 됩니다.</p>
+      </div>
+
+      <div class="calc-grid">
+        <!-- SELLER CALC -->
+        <article class="calc">
+          <div class="calc-head">
+            <h3>🏪 셀러 순마진 계산기</h3>
+            <span class="chip">실시간</span>
+          </div>
+          <p class="sub">건당 얼마가 남는지, 20% 마진을 남기려면 얼마에 팔아야 하는지 계산합니다.</p>
+          <div class="inputs">
+            <div><label for="sSupply">공급가 (택배 포함)</label><input type="number" id="sSupply" value="8900" min="0" step="100" inputmode="numeric"></div>
+            <div><label for="sPrice">판매가</label><input type="number" id="sPrice" value="15900" min="0" step="100" inputmode="numeric"></div>
+            <div class="full"><label for="sPlat">판매 플랫폼</label>
+              <select id="sPlat">
+                <option value="6.63">네이버 스마트스토어 (6.63%)</option>
+                <option value="11.66">쿠팡 (11.66%)</option>
+                <option value="4.63">자체 유입 / 직접 판매 (4.63%)</option>
+              </select>
+            </div>
+            <div><label for="sCs">CS 충당금 (%)</label><input type="number" id="sCs" value="4" min="0" max="100" step="0.5" inputmode="decimal"></div>
+            <div><label for="sAd">광고비 (%)</label><input type="number" id="sAd" value="5" min="0" max="100" step="0.5" inputmode="decimal"></div>
+          </div>
+          <div class="out">
+            <div class="big"><span class="k">건당 순수익</span><span class="v" id="sNet">—</span></div>
+            <div class="lines">
+              <div><span class="k">순수익률</span><span class="v" id="sNetRate">—</span></div>
+              <div><span class="k">플랫폼 수수료 <span id="sFeeRate">6.63%</span></span><span class="v" id="sFeeAmt">—</span></div>
+              <div><span class="k">CS 충당금</span><span class="v" id="sCsAmt">—</span></div>
+              <div><span class="k">광고비</span><span class="v" id="sAdAmt">—</span></div>
+              <div><span class="k">순수익률 20% 기준 권장 판매가</span><span class="v" id="sRec">—</span></div>
+            </div>
+            <p class="verdict" id="sVerdict">—</p>
+            <details class="mini">
+              <summary>계산식 보기</summary>
+              <div class="mini-body">순수익 = 판매가 − 공급가 − (판매가 × 플랫폼 수수료율) − (판매가 × CS 충당금율) − (판매가 × 광고비율)<br>순수익률 = 순수익 ÷ 판매가 × 100<br>권장 판매가 = 공급가 ÷ (1 − 수수료율 − CS율 − 광고비율 − 0.20)</div>
+            </details>
+          </div>
+        </article>
+
+        <!-- FARM CALC -->
+        <article class="calc" id="calc-farm">
+          <div class="calc-head">
+            <h3>🌱 공판장 vs 직송 계산기</h3>
+            <span class="chip sun">실시간</span>
+          </div>
+          <p class="sub">박스 한 개 기준으로, 공판장에 내는 것과 직송으로 보내는 것 중 어느 쪽이 남는지 비교합니다.</p>
+          <div class="inputs">
+            <div><label for="fAuction">공판장 예상 경락가 (박스)</label><input type="number" id="fAuction" value="30000" min="0" step="500" inputmode="numeric"></div>
+            <div><label for="fRate">공판장 수수료·하역·운임 (%)</label><input type="number" id="fRate" value="12.5" min="0" max="100" step="0.5" inputmode="decimal"></div>
+            <div><label for="fDirect">직송 공급가 (박스)</label><input type="number" id="fDirect" value="34000" min="0" step="500" inputmode="numeric"></div>
+            <div><label for="fBox">박스비 (개당)</label><input type="number" id="fBox" value="900" min="0" step="100" inputmode="numeric"></div>
+            <div><label for="fShip">택배비 (개당)</label><input type="number" id="fShip" value="3000" min="0" step="100" inputmode="numeric"></div>
+          </div>
+          <div class="out">
+            <div class="big"><span class="k">박스당 직송 − 공판장</span><span class="v" id="fDiff">—</span></div>
+            <div class="lines">
+              <div><span class="k">공판장 순수익</span><span class="v" id="fAuctionNet">—</span></div>
+              <div><span class="k">직송 순수익</span><span class="v" id="fDirectNet">—</span></div>
+              <div><span class="k">100박스 기준 차이</span><span class="v" id="f100">—</span></div>
+              <div><span class="k">손익분기 직송 공급가</span><span class="v" id="fBreak">—</span></div>
+            </div>
+            <p class="verdict" id="fVerdict">—</p>
+            <details class="mini">
+              <summary>계산식 보기</summary>
+              <div class="mini-body">공판장 순수익 = 경락가 × (1 − 수수료·하역·운임율)<br>직송 순수익 = 직송 공급가 − 박스비 − 택배비<br>차이 = 직송 순수익 − 공판장 순수익 · 100박스 기준 = 차이 × 100<br>손익분기 직송 공급가 = 공판장 순수익 + 박스비 + 택배비</div>
+            </details>
+          </div>
+        </article>
+      </div>
+      <p class="fine">* 계산 결과는 입력값에 따른 참고 수치입니다. 실제 경락가·수수료율·택배 요금은 시기와 지역, 물량에 따라 달라지므로 계약 전에 실제 고지서와 견적으로 확인해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= TOOL 3 : CS 자동 응대 ================= -->
+  <section class="sec" id="cs" data-gate>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag tag-tool">무료 도구 ③</span>
+        <h2>CS 자동 응대 · 농가 보상 전달 양식</h2>
+        <p>클레임 한 건이 들어오면 답변 쓰고, 농가에 다시 묻고, 정산에서 빼고 — 손이 세 번 갑니다. 주문 정보와 클레임 유형만 고르면 <b>고객에게 보낼 1차 답변</b>과 <b>농가에 보낼 보상·재발송 요청서</b>가 동시에 만들어집니다. 복사해서 바로 붙여넣으세요.</p>
+      </div>
+
+      <div class="honest">
+        <span aria-hidden="true">💬</span>
+        <div><b>문구는 참고용입니다</b> — 클레임 유형과 고객 희망 처리에 맞춰 정중한 1차 답변과 농가 전달 양식을 자동으로 만듭니다. 법령·플랫폼 정책·계약 조건에 따라 실제 처리는 달라질 수 있으니 보내기 전에 한 번만 확인해 주세요. 입력한 내용은 서버로 전송되지 않습니다.</div>
+      </div>
+
+      <div class="card">
+        <div class="cs-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="csOrder">주문번호</label>
+              <input type="text" id="csOrder" inputmode="numeric" autocomplete="off" placeholder="예: 202612170042">
+            </div>
+            <div class="field">
+              <label for="csName">수취인명</label>
+              <input type="text" id="csName" autocomplete="off" placeholder="예: 김민수">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="csProduct">상품명</label>
+            <input type="text" id="csProduct" autocomplete="off" placeholder="예: 제주 노지감귤 3kg (가정용)">
+          </div>
+
+          <div class="field">
+            <span class="grp-label">접수 채널</span>
+            <div class="radio-row">
+              <label><input type="radio" name="csCh" value="smartstore" checked> 스마트스토어</label>
+              <label><input type="radio" name="csCh" value="coupang"> 쿠팡</label>
+              <label><input type="radio" name="csCh" value="kakao"> 카카오톡</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="grp-label">클레임 유형</span>
+            <div class="radio-row">
+              <label><input type="radio" name="csType" value="rot" checked> 무름·변질</label>
+              <label><input type="radio" name="csType" value="broken"> 박스 파손·터짐</label>
+              <label><input type="radio" name="csType" value="short"> 수량·중량 부족</label>
+              <label><input type="radio" name="csType" value="delay"> 배송 지연</label>
+              <label><input type="radio" name="csType" value="change"> 단순 변심(신선식품 불가 안내)</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="grp-label">고객 희망 처리</span>
+            <div class="radio-row">
+              <label><input type="radio" name="csWant" value="resend" checked> 재발송 요청</label>
+              <label><input type="radio" name="csWant" value="partial"> 부분 환불</label>
+              <label><input type="radio" name="csWant" value="full"> 전체 환불</label>
+              <label><input type="radio" name="csWant" value="check"> 확인 후 안내</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-btns" style="margin-top:14px">
+          <button class="btn ghost sm" id="csSample" type="button">샘플 불러오기</button>
+          <button class="btn ghost sm" id="csClear" type="button">초기화</button>
+          <button class="btn primary sm" id="csRun" type="button">응대 문구 생성</button>
+        </div>
+        <div class="msg" id="csMsg" hidden></div>
+
+        <div class="cs-out" id="csOut" hidden>
+          <article class="out-card">
+            <div class="out-head">
+              <h3>① 고객 1차 응대 답변</h3>
+              <span class="chip">바로 붙여넣기</span>
+            </div>
+            <pre class="out-body" id="csReply"></pre>
+            <div class="row-btns"><button class="btn primary sm" id="csCopyReply" type="button">답변 복사</button></div>
+          </article>
+          <article class="out-card">
+            <div class="out-head">
+              <h3>② 산지 농가 전달용 요청서</h3>
+              <span class="chip sun">농가 톡·메일</span>
+            </div>
+            <pre class="out-body" id="csFarm"></pre>
+            <div class="row-btns"><button class="btn dark sm" id="csCopyFarm" type="button">요청서 복사</button></div>
+          </article>
+        </div>
+      </div>
+      <p class="fine">* 고객 답변 서명의 [스토어명]은 실제 스토어명으로 바꿔 보내세요. 환불 소요 기간은 카드사·간편결제사에 따라 다르고, 단순 변심 안내는 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항을 기준으로 한 참고 문구이며 법률 자문이 아닙니다. 최신 법령과 플랫폼 정책을 함께 확인해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= APPLY ================= -->
+  <section class="sec" id="apply">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">입점 신청</span>
+        <h2>카카오톡이나 메일로<br>한 번만 보내주세요.</h2>
+        <p>아래 신청 내용을 복사해 카카오톡 채널 대화창이나 메일 본문에 붙여넣으시면 됩니다. 빈칸만 채워주시면 상담이 바로 진행됩니다.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card apply-card" id="apply-farm">
+          <h3>🌱 농가 입점 문의</h3>
+          <p class="meta" style="margin-top:4px">재배 품목·출고 가능 물량·현재 판매처, 네 가지만 알려주세요.</p>
+          <pre class="tpl" id="tplFarm">[오토프레시 농가 입점 문의]
+· 농장명/상호:
+· 대표자명:
+· 지역(시·군):
+· 주력 품목과 등급:
+· 월 출고 가능 물량(박스):
+· 현재 판매처(공판장/도매/온라인):
+· 희망 정산 주기:
+· 연락처:
+· 문의 내용:
+
+※ 지금 쓰시는 발주서 양식 파일이 있으면 함께 보내주세요. 그 양식 그대로 맞춰 드립니다.</pre>
+          <div class="row-btns">
+            <button class="btn primary sm" type="button" data-copy="tplFarm">신청 내용 복사</button>
+            <a class="btn ghost sm" href="http://pf.kakao.com/_LfxixmX/chat" target="_blank" rel="noopener">카카오톡 채널 열기</a>
+            <a class="btn ghost sm" id="mailFarm" href="mailto:alstjry02@gmail.com">메일로 보내기</a>
+          </div>
+        </article>
+
+        <article class="card apply-card" id="apply-seller">
+          <h3>🏪 셀러 입점 문의</h3>
+          <p class="meta" style="margin-top:4px">판매 채널과 희망 품목만 알려주시면 첫 발주부터 안내해 드립니다.</p>
+          <pre class="tpl" id="tplSeller">[오토프레시 셀러 입점 문의]
+· 스토어명/채널:
+· 판매 플랫폼(스마트스토어/쿠팡/자체몰):
+· 희망 품목:
+· 첫 발주 예상 수량(건):
+· 월 예상 발주량:
+· 상세페이지·릴스 제작 희망 여부:
+· 연락처:
+· 문의 내용:
+
+※ 결제·배송·반품 조건은 첫 상담 때 문서로 안내드립니다.</pre>
+          <div class="row-btns">
+            <button class="btn primary sm" type="button" data-copy="tplSeller">신청 내용 복사</button>
+            <a class="btn ghost sm" href="http://pf.kakao.com/_LfxixmX/chat" target="_blank" rel="noopener">카카오톡 채널 열기</a>
+            <a class="btn ghost sm" id="mailSeller" href="mailto:alstjry02@gmail.com">메일로 보내기</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="contact" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:13px;color:var(--muted)">
+        <span>📧 <a href="mailto:alstjry02@gmail.com">alstjry02@gmail.com</a></span>
+        <span>💬 <a href="http://pf.kakao.com/_LfxixmX/chat" target="_blank" rel="noopener">카카오톡 비즈니스 채널</a></span>
+        <span>📞 <a href="tel:01081878627">010-8187-8627</a></span>
+      </div>
+      <p class="fine">문의는 순차적으로 답변드립니다. 가입비·예치금은 0원이며, 실제 발주 시 상품 대금과 택배비가 발생합니다. 상담에서 안내드리는 단가·정산 조건은 계약서로 확정됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag tag-tool">FAQ</span>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>가입비·예치금이 정말 0원인가요?</summary>
+          <div class="a">네. 입점 자체에 가입비나 예치금을 받지 않습니다. 다만 <b>실제로 발주하면 상품 대금과 택배비는 발생</b>합니다. 팔리지 않은 재고를 떠안지 않도록 최소 1건부터 시작하시면 됩니다.</div>
+        </details>
+        <details>
+          <summary>"최소 1건 발주"가 무슨 뜻인가요?</summary>
+          <div class="a">박스 단위 최소 주문량을 크게 잡지 않는다는 뜻입니다. 처음에는 <b>1건부터 테스트 발주</b>해 포장 상태와 배송 품질을 확인한 뒤 물량을 늘리시면 됩니다. 품목에 따라 최소 수량이 다를 수 있어 상담 때 정확히 안내드립니다.</div>
+        </details>
+        <details>
+          <summary>상품은 어떻게 받나요? 재고를 쌓아야 하나요?</summary>
+          <div class="a">산지 직송 구조입니다. 셀러가 주문을 받으면 그 주문이 농가로 전달되고, <b>농가가 손님에게 직접 발송</b>합니다. 셀러가 집에 재고를 보관할 필요가 없습니다.</div>
+        </details>
+        <details>
+          <summary>상세페이지와 릴스·쇼츠는 정말 무료인가요?</summary>
+          <div class="a">입점 후 <b>품목별 첫 제작은 무료</b>로 진행합니다. 농가가 촬영한 원본 사진을 기준으로 트렌드형 상세페이지와 릴스·쇼츠용 영상 소스를 만들어 드립니다. 수정 횟수와 추가 제작 비용은 상담 때 문서로 안내드리며, 무료 범위를 넘는 요청은 별도 협의입니다.</div>
+        </details>
+        <details>
+          <summary>이 페이지의 발주서·송장 변환기는 어떻게 쓰나요?</summary>
+          <div class="a">엑셀에서 주문 내역을 복사해 붙여넣고 <b>[변환하기]</b>를 누르면 표로 정리됩니다. 표의 칸을 직접 고친 뒤 <b>CSV 다운로드</b>를 누르면 엑셀에서 바로 열리는 파일이 저장됩니다. 송장은 탭을 바꿔 같은 방식으로 쓰시면 됩니다. 파일은 브라우저에서만 만들어지고 외부로 전송되지 않습니다.</div>
+        </details>
+        <details>
+          <summary>반품·무름·파손은 누가 책임지나요?</summary>
+          <div class="a">상품 하자·무름·파손은 <b>농가 부담</b>이 원칙이고, 단순 변심은 셀러 부담입니다. 구체적인 기준(사진 증빙, 보상 범위, 처리 기한)은 계약 전에 문서로 확정합니다. 말로만 정하지 않습니다.</div>
+        </details>
+        <details>
+          <summary>정산은 언제 되나요?</summary>
+          <div class="a">정산 주기는 <b>입점 협의로 확정</b>합니다(예: 주 1회 또는 월 2회). 공급가, 박스·택배비 부담 주체, 반품 차감 기준을 계약서에 적고 그대로 정산합니다. 확정 전에는 어떤 금액도 약속하지 않습니다.</div>
+        </details>
+        <details>
+          <summary>PC가 없고 휴대폰만 있는데 가능한가요?</summary>
+          <div class="a">가능합니다. 이 페이지의 모든 도구가 휴대폰 브라우저에서 동작하도록 만들어졌습니다. 발주서·송장 변환, 수익 계산, CSV 다운로드까지 폰으로 끝낼 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>CS 응대 문구와 농가 전달 양식도 자동인가요?</summary>
+          <div class="a">네. <b>무료 도구 ③ CS 자동 응대</b>에서 주문번호·상품·클레임 유형·고객 희망 처리만 고르면 <b>고객에게 보낼 1차 답변</b>과 <b>농가에 보낼 보상·재발송 요청서</b>가 동시에 만들어집니다. 각각 복사 버튼으로 바로 가져다 쓰시면 됩니다. 문구는 참고용이므로 실제 처리 전에 플랫폼 정책과 계약 조건을 확인해 주세요.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-brand"><img src="assets/logo-192.png" width="24" height="24" alt="" style="border-radius:7px">오토프레시 <span>AutoFresh</span></div>
+    <p class="ftr-line">오토툴즈랩 (AutoTools Lab) · 대표 권민석 · 사업자등록번호 <span style="white-space:nowrap">460-02-03940</span></p>
+    <p class="ftr-line">충청북도 청주시 청원구 대성로288번길 27-21</p>
+    <p class="ftr-line">문의 <a href="mailto:alstjry02@gmail.com">alstjry02@gmail.com</a> · <a href="tel:01081878627">010-8187-8627</a> · <a href="http://pf.kakao.com/_LfxixmX/chat" target="_blank" rel="noopener">카카오톡 채널</a></p>
+    <p class="ftr-fine">통신판매업 신고 준비 중. 이 페이지의 계산 결과와 예시 데이터는 입력값으로 만든 참고 값이며 실제 실적이 아닙니다. 공급 단가·배송·정산·반품 조건은 입점 협의 후 계약으로 확정됩니다.</p>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn ghost" href="#tools">무료 도구</a>
+  <a class="btn primary" href="#apply">입점 문의하기</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ================= 회원가입 · 로그인 모달 ================= -->
+<div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+  <div class="auth-sheet">
+    <div class="auth-head">
+      <div>
+        <b id="authTitle">오토프레시 회원</b>
+        <span>가입비·이용료 0원 · 무료 회원가입 후 모든 실무 도구 이용</span>
+      </div>
+      <button type="button" class="auth-x" data-auth-close aria-label="닫기">✕</button>
+    </div>
+
+    <div class="auth-tabs" role="tablist" aria-label="로그인 또는 회원가입">
+      <button type="button" role="tab" data-auth-mode="login" aria-selected="false">🔐 로그인</button>
+      <button type="button" role="tab" data-auth-mode="signup" aria-selected="true" class="is-on">📝 회원가입</button>
+    </div>
+
+    <!-- 로그인 -->
+    <div class="auth-body" data-pane="login" hidden>
+      <form id="liForm" novalidate>
+        <div class="frm">
+          <div class="full">
+            <label for="liEmail">아이디 (이메일)</label>
+            <input type="email" id="liEmail" name="email" autocomplete="username" inputmode="email" placeholder="name@example.com" required>
+          </div>
+          <div class="full">
+            <label for="liPass">비밀번호</label>
+            <input type="password" id="liPass" name="password" autocomplete="current-password" placeholder="8자 이상" required>
+          </div>
+        </div>
+        <div class="auth-msg" id="authMsgLogin" role="alert" aria-live="polite"></div>
+        <button type="submit" class="btn primary auth-submit">로그인</button>
+        <p class="auth-fine">아직 회원이 아니신가요? 위의 <b>📝 회원가입</b> 탭에서 농가·셀러 전형을 골라 가입하시면 바로 로그인됩니다. 비밀번호를 잃어버리셨다면 <a href="mailto:alstjry02@gmail.com">alstjry02@gmail.com</a> 으로 알려주세요.</p>
+      </form>
+    </div>
+
+    <!-- 회원가입 -->
+    <div class="auth-body" data-pane="signup">
+      <div class="role-tabs" role="tablist" aria-label="가입 전형">
+        <button type="button" role="tab" data-role-tab="farm" aria-selected="false">🚜 농가 전형</button>
+        <button type="button" role="tab" data-role-tab="seller" aria-selected="true" class="is-on">🛒 셀러 전형</button>
+      </div>
+      <p id="roleHint"></p>
+      <p class="master-note" id="masterNote">👑 <b>운영자(마스터) 계정</b> — <b>alstjry02@gmail.com</b> 으로 회원가입하시면 전형(농가·셀러) 선택과 관계없이 <b>자동으로 마스터 관리자</b>가 되어 <b>[📊 회원 관리]</b> 메뉴에서 전체 회원 정보를 열람·관리하실 수 있습니다. 비밀번호는 직접 정하시면 됩니다.</p>
+
+      <form id="suForm" novalidate>
+        <div class="frm">
+          <div class="full">
+            <label for="suEmail">아이디 (이메일)</label>
+            <input type="email" id="suEmail" name="email" autocomplete="username" inputmode="email" placeholder="name@example.com" required>
+            <div class="hint">로그인 아이디로 쓰입니다. 실제 받으실 수 있는 이메일을 적어 주세요.</div>
+            <div class="master-hint" id="masterHint">👑 마스터 계정으로 인식되었습니다. 가입하면 농가·셀러 전형과 관계없이 관리자 권한이 자동 부여됩니다.</div>
+          </div>
+          <div>
+            <label for="suPass">비밀번호</label>
+            <input type="password" id="suPass" name="new-password" autocomplete="new-password" placeholder="8자 이상" required>
+          </div>
+          <div>
+            <label for="suPass2">비밀번호 확인</label>
+            <input type="password" id="suPass2" autocomplete="new-password" placeholder="한 번 더 입력" required>
+          </div>
+          <div>
+            <label for="suName">이름</label>
+            <input type="text" id="suName" autocomplete="name" placeholder="홍길동" required>
+          </div>
+          <div>
+            <label for="suBirth">생년월일</label>
+            <input type="text" id="suBirth" inputmode="numeric" maxlength="8" placeholder="19900101" required>
+            <div class="hint">8자리 (YYYYMMDD)</div>
+          </div>
+          <div>
+            <label for="suGender">성별</label>
+            <select id="suGender" required>
+              <option value="">선택해 주세요</option>
+              <option value="M">남성</option>
+              <option value="F">여성</option>
+            </select>
+            <div class="hint">회원 관리용 · 만 나이 자동 계산</div>
+          </div>
+          <div>
+            <label for="suPhone">휴대폰번호</label>
+            <input type="tel" id="suPhone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required>
+          </div>
+          <div>
+            <label for="suBiz">사업자등록번호</label>
+            <input type="text" id="suBiz" inputmode="numeric" maxlength="12" placeholder="000-00-00000" required>
+            <div class="hint">10자리 · 체크섬 검증</div>
+          </div>
+          <div class="full">
+            <label for="suCompany">상호명 (농장명 / 스토어명)</label>
+            <input type="text" id="suCompany" autocomplete="organization" placeholder="예: 햇살농원 / 오토프레시 스토어">
+            <div class="hint">권장 · 나중에 채워 넣으셔도 됩니다.</div>
+          </div>
+        </div>
+
+        <label class="agree">
+          <input type="checkbox" id="suAgree">
+          <span>(필수) <a href="#faq">이용약관</a> 및 <a href="#faq">개인정보 수집·이용</a>에 동의합니다. 입력하신 정보는 회원 관리 목적으로만 저장됩니다.</span>
+        </label>
+
+        <div class="auth-msg" id="authMsgSignup" role="alert" aria-live="polite"></div>
+        <button type="submit" class="btn primary auth-submit">회원가입하고 모든 도구 열기</button>
+
+        <p class="auth-fine">
+          · 통신사 <b>PASS 본인인증은 제공하지 않습니다.</b> 휴대폰번호·사업자등록번호는 <b>형식(체크섬) 검증</b>만 하며, 실제 사업자 상태·연락처 일치 여부는 확인하지 않습니다. 필요 시 국세청 홈택스에서 직접 조회하실 수 있습니다.<br>
+          · 아이디·이름·성별·생년월일·휴대폰·사업자번호는 회원 관리를 위해 <b>Supabase</b>에 저장됩니다. 전체 회원 정보는 <b>마스터 관리자(alstjry02@gmail.com)만</b> 열람할 수 있으며, 다른 회원은 본인 정보 외에는 조회할 수 없습니다. 비밀번호는 암호화되어 저장되고 운영자도 볼 수 없습니다.<br>
+          · 도구에 입력하신 발주·송장 데이터는 서버로 보내지 않습니다.
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 마스터 관리자 · 회원 관리 ================= -->
+<div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" hidden>
+  <div class="admin-sheet">
+    <div class="admin-head">
+      <div>
+        <b id="adminTitle">👑 마스터 관리자 · 회원 관리</b>
+        <span>전체 회원 열람은 alstjry02@gmail.com 마스터 계정만 가능합니다 · 일반 회원은 본인 정보만 조회됩니다(DB RLS)</span>
+      </div>
+      <div class="admin-head-acts">
+        <button type="button" class="btn ghost sm" id="adminCsv">📥 회원 목록 CSV</button>
+        <button type="button" class="btn ghost sm" id="adminRefresh">🔄 새로고침</button>
+        <button type="button" class="auth-x" data-admin-close aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <div class="admin-body">
+      <div class="admin-stats" id="adminStats">
+        <div class="stat"><span>전체 회원</span><b id="stAll">0</b></div>
+        <div class="stat is-farm"><span>농가 회원</span><b id="stFarm">0</b></div>
+        <div class="stat is-seller"><span>셀러 회원</span><b id="stSeller">0</b></div>
+      </div>
+      <div class="admin-tools">
+        <input type="search" id="adminQ" class="admin-search" placeholder="검색: 이름·상호·사업자번호·이메일·연락처·나이" aria-label="회원 검색">
+        <div class="seg" id="adminRoleSeg" role="tablist" aria-label="전형 필터">
+          <button type="button" role="tab" data-role-f="all" class="is-on" aria-selected="true">전체</button>
+          <button type="button" role="tab" data-role-f="farm" aria-selected="false">🚜 농가</button>
+          <button type="button" role="tab" data-role-f="seller" aria-selected="false">🛒 셀러</button>
+        </div>
+        <div class="seg" id="adminGenderSeg" role="tablist" aria-label="성별 필터">
+          <button type="button" role="tab" data-gender-f="all" class="is-on" aria-selected="true">성별전체</button>
+          <button type="button" role="tab" data-gender-f="M" aria-selected="false">남성</button>
+          <button type="button" role="tab" data-gender-f="F" aria-selected="false">여성</button>
+        </div>
+        <div class="seg" id="adminStatusSeg" role="tablist" aria-label="상태 필터">
+          <button type="button" role="tab" data-status-f="all" class="is-on" aria-selected="true">상태전체</button>
+          <button type="button" role="tab" data-status-f="active" aria-selected="false">활성</button>
+          <button type="button" role="tab" data-status-f="suspended" aria-selected="false">정지</button>
+        </div>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="members">
+          <thead>
+            <tr>
+              <th>가입일</th><th>전형</th><th>성별</th><th>나이</th><th>이름</th><th>상호명</th>
+              <th>이메일</th><th>연락처</th><th>사업자번호</th><th>상태</th>
+            </tr>
+          </thead>
+          <tbody id="adminRows"></tbody>
+        </table>
+        <p class="admin-empty" id="adminEmpty" hidden>조건에 맞는 회원이 없습니다.</p>
+      </div>
+      <p class="admin-fine" id="adminFine">불러오는 중…</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 마이페이지 · 내 정보 / 비밀번호 ================= -->
+<div class="me-modal" id="meModal" role="dialog" aria-modal="true" aria-labelledby="meTitle" hidden>
+  <div class="me-sheet">
+    <div class="me-head">
+      <div>
+        <b id="meTitle">👤 마이페이지</b>
+        <span>내 정보 확인·수정 · 비밀번호 변경</span>
+      </div>
+      <button type="button" class="auth-x" data-me-close aria-label="닫기">✕</button>
+    </div>
+    <div class="me-body">
+      <div class="me-sec">
+        <h4>가입 정보 <em>읽기 전용</em></h4>
+        <dl class="me-list">
+          <div><dt>가입 전형</dt><dd id="meRole">—</dd></div>
+          <div><dt>이메일 (로그인 ID)</dt><dd id="meEmail">—</dd></div>
+          <div><dt>이름</dt><dd id="meName">—</dd></div>
+          <div><dt>생년월일</dt><dd id="meBirth">—</dd></div>
+          <div><dt>사업자등록번호</dt><dd id="meBiz">—</dd></div>
+          <div><dt>가입일</dt><dd id="meJoined">—</dd></div>
+          <div><dt>계정 상태</dt><dd id="meStatus">—</dd></div>
+        </dl>
+        <p class="me-fine">사업자등록번호·명의(이름)·생년월일·이메일 변경은 <a href="mailto:alstjry02@gmail.com">alstjry02@gmail.com</a> 으로 문의해 주세요. (보안을 위해 회원이 직접 바꿀 수 없습니다.)</p>
+      </div>
+
+      <form class="me-sec" id="meForm" novalidate>
+        <h4>내 정보 수정 <em class="is-edit">저장 가능</em></h4>
+        <div class="frm">
+          <div class="full">
+            <label for="mePhone">휴대폰 번호</label>
+            <input type="tel" id="mePhone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required>
+            <div class="hint">숫자만 입력해도 010-0000-0000 형식으로 자동 정리됩니다.</div>
+          </div>
+          <div class="full">
+            <label for="meCompany">상호명 (농장명 / 스토어명)</label>
+            <input type="text" id="meCompany" autocomplete="organization" placeholder="예: 햇살농원 / 오토프레시 스토어">
+            <div class="hint">비워 두셔도 됩니다. 저장 즉시 헤더에 반영됩니다.</div>
+          </div>
+          <div>
+            <label for="meGender">성별</label>
+            <select id="meGender">
+              <option value="">선택 안 함</option>
+              <option value="M">남성</option>
+              <option value="F">여성</option>
+            </select>
+          </div>
+        </div>
+        <div class="auth-msg" id="meMsg" role="alert" aria-live="polite"></div>
+        <button type="submit" class="btn primary me-submit" id="meSave">저장하기</button>
+      </form>
+
+      <form class="me-sec" id="mePwForm" novalidate>
+        <h4>비밀번호 변경</h4>
+        <div class="frm">
+          <div class="full">
+            <label for="mePw1">새 비밀번호</label>
+            <input type="password" id="mePw1" autocomplete="new-password" placeholder="8자 이상">
+          </div>
+          <div class="full">
+            <label for="mePw2">새 비밀번호 확인</label>
+            <input type="password" id="mePw2" autocomplete="new-password" placeholder="한 번 더 입력">
+          </div>
+        </div>
+        <div class="auth-msg" id="mePwMsg" role="alert" aria-live="polite"></div>
+        <button type="submit" class="btn dark me-submit" id="mePwSave">비밀번호 변경</button>
+        <p class="auth-fine">변경하면 다음 로그인부터 새 비밀번호를 쓰셔야 합니다. 비밀번호는 암호화되어 저장되며 운영자도 볼 수 없습니다. 잊으셨다면 <a href="mailto:alstjry02@gmail.com">alstjry02@gmail.com</a> 으로 알려주세요.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="assets/supabase.js" defer></script>
+<script src="assets/auth.js" defer></script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const won = n => {
+    const v = Math.round(Number(n) || 0);
+    return (v < 0 ? "-" : "") + Math.abs(v).toLocaleString("ko-KR") + "원";
+  };
+  const pct = n => (Math.round((Number(n) || 0) * 10) / 10).toFixed(1) + "%";
+  const num = el => {
+    const v = parseFloat(String(el.value).replace(/[^0-9.\-]/g, ""));
+    return isFinite(v) ? v : 0;
+  };
+
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove("on"), 1900);
+  }
+
+  /* ---------- view switch ---------- */
+  const switchEl = $(".switch");
+  function setView(v) {
+    switchEl.dataset.active = v;
+    $$(".sw-btn").forEach(b => {
+      const on = b.dataset.view === v;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $$("[data-v]").forEach(el => { el.hidden = el.dataset.v !== v; });
+  }
+  $$(".sw-btn").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+
+  /* ---------- tool tabs ---------- */
+  $$(".tool-tabs button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      $$(".tool-tabs button").forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      $("#pane-order").hidden = btn.dataset.tab !== "order";
+      $("#pane-track").hidden = btn.dataset.tab !== "track";
+    });
+  });
+
+  /* ---------- parsing ---------- */
+  function parseDelimited(line, d) {
+    if (d === "\t" || d === "|") return line.split(d).map(s => s.trim());
+    if (d === "  ") return line.split(/\s{2,}/).map(s => s.trim());
+    const out = []; let cur = ""; let quoted = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (quoted) {
+        if (ch === '"') {
+          if (line[i + 1] === '"') { cur += '"'; i++; } else { quoted = false; }
+        } else cur += ch;
+      } else if (ch === '"') { quoted = true; }
+      else if (ch === d) { out.push(cur.trim()); cur = ""; }
+      else cur += ch;
+    }
+    out.push(cur.trim());
+    return out;
+  }
+
+  function detectDelimiter(text) {
+    const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
+    const probe = lines.slice(0, 6);
+    if (!probe.length) return "\t";
+    const counts = { "\t": 0, "|": 0, ";": 0, ",": 0 };
+    probe.forEach(l => {
+      counts["\t"] += (l.match(/\t/g) || []).length;
+      counts["|"] += (l.match(/\|/g) || []).length;
+      counts[";"] += (l.match(/;/g) || []).length;
+      counts[","] += (l.match(/,/g) || []).length;
+    });
+    let best = null, bv = 0;
+    ["\t", "|", ";", ","].forEach(d => { if (counts[d] > bv) { bv = counts[d]; best = d; } });
+    if (best && bv >= probe.length) return best;
+    if (probe.some(l => /\s{2,}/.test(l))) return "  ";
+    return best || "\t";
+  }
+
+  function fieldOf(cell) {
+    const c = String(cell || "").replace(/\s/g, "").toLowerCase();
+    if (!c) return null;
+    if (c.indexOf("상품주문번호") !== -1) return "suborder";
+    if (/주문번호|주문no|^주문$|^orderno$|^order$/.test(c)) return "order";
+    if (/수취인|받는분|받는사람|성명|이름|고객명/.test(c)) return "name";
+    if (/연락처|전화|휴대|핸드폰|^tel/.test(c)) return "phone";
+    if (/우편번호|^우편|^zip/.test(c)) return "zip";
+    if (/주소|배송지|주소지/.test(c)) return "addr";
+    if (/상품|품목|품명|제품|옵션/.test(c)) return "product";
+    if (/수량|개수|박스|^qty/.test(c)) return "qty";
+    if (/요청|메모|비고|배송메시지/.test(c)) return "memo";
+    if (/택배사|택배|운송업체|배송업체|배송사|^courier/.test(c)) return "courier";
+    if (/송장번호|운송장|송장|^invoice|tracking/.test(c)) return "tracking";
+    return null;
+  }
+
+  function buildMap(header) {
+    const map = {};
+    header.forEach((cell, i) => {
+      const f = fieldOf(cell);
+      if (f && map[f] === undefined) map[f] = i;
+    });
+    return map;
+  }
+
+  function readTable(text) {
+    const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
+    if (!lines.length) return { rows: [], map: null, header: false };
+    const d = detectDelimiter(text);
+    const all = lines.map(l => parseDelimited(l, d));
+    let header = false, map = {};
+    const first = all[0];
+    const hits = first.filter(c => fieldOf(c)).length;
+    if (hits >= 2) {
+      header = true;
+      map = buildMap(first);
+      all.shift();
+    }
+    return { rows: all, map: map, header: header };
+  }
+
+  function pad(row, n) {
+    while (row.length < n) row.push("");
+    return row;
+  }
+
+  /* ---------- shared table render ---------- */
+  function cell(td, value, editable, key, idx) {
+    td.textContent = value == null ? "" : value;
+    if (editable) {
+      td.setAttribute("contenteditable", "true");
+      td.setAttribute("spellcheck", "false");
+      td.dataset.key = key;
+      td.dataset.idx = idx;
+    }
+    return td;
+  }
+
+  function download(name, text) {
+    const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1200);
+  }
+
+  function toCsv(rows) {
+    return "\uFEFF" + rows.map(r => r.map(c => {
+      const s = String(c == null ? "" : c);
+      return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }).join(",")).join("\r\n");
+  }
+
+  function today() {
+    const d = new Date();
+    const p = v => String(v).padStart(2, "0");
+    return { iso: d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()), stamp: String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) };
+  }
+
+  /* =========================================================
+     TOOL 1-A  셀러 → 농가 발주서
+     ========================================================= */
+  const ordState = { rows: [], seq: 0 };
+  const ORD_HEADER = ["발주번호", "발주일", "수취인", "연락처", "우편번호", "주소", "상품", "수량", "요청사항"];
+  const ORD_SAMPLE =
+    "수취인\t연락처\t주소\t상품\t수량\t요청사항\n" +
+    "김민수\t010-0000-0001\t서울 강남구 테헤란로 1, 101동 101호\t제주 노지감귤 3kg (가정용)\t2\t문 앞에 놓아주세요\n" +
+    "이서연\t010-0000-0002\t경기 성남시 분당구 판교역로 2\t논산 설향 딸기 750g (특)\t1\t\n" +
+    "박준호\t010-0000-0003\t부산 해운대구 센텀중앙로 3\t청송 꿀사과 5kg (선물용)\t1\t리본 포장 부탁드립니다";
+
+  function ordParse() {
+    const text = $("#ordInput").value;
+    if (!text.trim()) {
+      ordMsg("err", "주문 내역을 붙여넣거나 [샘플 불러오기]를 눌러주세요.");
+      return false;
+    }
+    const t = readTable(text);
+    if (!t.rows.length) { ordMsg("err", "읽을 수 있는 행이 없습니다."); return false; }
+
+    let map = t.map;
+    if (!t.header) {
+      const w = Math.max.apply(null, t.rows.map(r => r.length));
+      map = w >= 6
+        ? { name: 0, phone: 1, addr: 2, product: 3, qty: 4, memo: 5 }
+        : { name: 0, phone: 1, addr: 2, product: 3, qty: 4 };
+    }
+    if (map.name === undefined && map.addr === undefined && map.product === undefined) {
+      ordMsg("err", "열을 알아보지 못했습니다. 머리글(수취인·연락처·주소·상품·수량)을 함께 붙여넣어 주세요.");
+      return false;
+    }
+
+    const get = (row, key) => {
+      const i = map[key];
+      return i === undefined ? "" : String(row[i] == null ? "" : row[i]).trim();
+    };
+    const d = today();
+    ordState.seq = 0;
+    ordState.rows = t.rows
+      .map(row => {
+        if (!row.some(c => String(c).trim())) return null;
+        const rec = {
+          name: get(row, "name"),
+          phone: get(row, "phone").replace(/\s+/g, ""),
+          zip: get(row, "zip"),
+          addr: get(row, "addr"),
+          product: get(row, "product"),
+          qty: get(row, "qty"),
+          memo: get(row, "memo")
+        };
+        rec.ok = !!(rec.name && rec.addr && rec.product);
+        if (rec.ok) rec.no = "AF-" + d.stamp + "-" + String(++ordState.seq).padStart(3, "0");
+        return rec;
+      })
+      .filter(Boolean);
+
+    if (!ordState.rows.length) { ordMsg("err", "변환할 행이 없습니다."); return false; }
+
+    const good = ordState.rows.filter(r => r.ok).length;
+    const bad = ordState.rows.length - good;
+    ordRender();
+    if (bad) ordMsg("warn", "총 " + ordState.rows.length + "건 · 정상 " + good + "건 · " + bad + "건은 수취인·주소·상품이 비어 다운로드에서 제외됩니다(표에서 채우면 포함).");
+    else ordMsg("ok", "총 " + good + "건이 농가 표준 발주서로 변환되었습니다. 표에서 내용을 고친 뒤 CSV로 내려받으세요.");
+    return true;
+  }
+
+  function ordMsg(kind, text) {
+    const el = $("#ordMsg");
+    el.className = "msg " + kind;
+    el.textContent = text;
+    el.hidden = false;
+  }
+
+  function ordRender() {
+    const body = $("#ordBody");
+    body.innerHTML = "";
+    if (!ordState.rows.length) {
+      $("#ordTableWrap").hidden = true;
+      $("#ordCap").hidden = true;
+      $("#ordDlWrap").hidden = true;
+      $("#ordCount").textContent = "—";
+      return;
+    }
+    ordState.rows.forEach((r, i) => {
+      const tr = document.createElement("tr");
+      const no = document.createElement("td");
+      no.textContent = r.no || "—";
+      no.style.color = r.ok ? "#0F7A47" : "#D64545";
+      tr.appendChild(no);
+      [["name", "수취인"], ["phone", "연락처"], ["zip", "우편번호"], ["addr", "주소"], ["product", "상품"], ["qty", "수량"], ["memo", "요청사항"]].forEach(([key]) => {
+        const td = document.createElement("td");
+        cell(td, r[key], true, key, i);
+        if (key === "addr" || key === "product" || key === "memo") td.className = "wide";
+        tr.appendChild(td);
+      });
+      const del = document.createElement("td");
+      del.className = "row-del";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "×";
+      btn.setAttribute("aria-label", (i + 1) + "번째 행 삭제");
+      btn.dataset.del = String(i);
+      del.appendChild(btn);
+      tr.appendChild(del);
+      body.appendChild(tr);
+    });
+    $("#ordTableWrap").hidden = false;
+    $("#ordCap").hidden = false;
+    $("#ordDlWrap").hidden = false;
+    ordSummary();
+  }
+
+  /* 실시간 건수·수량 요약 */
+  function ordSummary() {
+    const total = ordState.rows.length;
+    const good = ordState.rows.filter(r => r.ok).length;
+    const bad = total - good;
+    let qty = 0;
+    ordState.rows.forEach(r => {
+      if (!r.ok) return;
+      const v = parseFloat(String(r.qty).replace(/[^0-9.\-]/g, ""));
+      if (isFinite(v)) qty += v;
+    });
+    const parts = ["총 " + total + "건"];
+    if (good) parts.push("입력 완료 " + good + "건");
+    if (bad) parts.push("확인 필요 " + bad + "건");
+    if (qty > 0) parts.push("수량 합계 " + (Math.round(qty * 100) / 100) + "개");
+    $("#ordCount").textContent = parts.join(" · ");
+  }
+
+  /* 웹 시트: 빈 행 추가 */
+  function ordAddRows(n) {
+    for (let i = 0; i < n; i++) {
+      ordState.rows.push({ name: "", phone: "", zip: "", addr: "", product: "", qty: "", memo: "", ok: false, no: "" });
+    }
+    ordRender();
+    ordMsg("ok", n + "행을 추가했습니다. 표의 칸을 눌러 입력하세요. (탭: 다음 칸 / Enter: 아래 칸)");
+    const trs = $("#ordBody").children;
+    const firstNew = trs[trs.length - n];
+    if (firstNew && firstNew.children[1]) firstNew.children[1].focus();
+  }
+
+  function ordSyncRow(i) {
+    const r = ordState.rows[i];
+    if (!r) return;
+    const wasOk = r.ok;
+    r.ok = !!(r.name && r.addr && r.product);
+    const tr = $("#ordBody").children[i];
+    const first = tr && tr.firstChild;
+    if (wasOk !== r.ok && first) first.style.color = r.ok ? "#0F7A47" : "#D64545";
+    if (r.ok && !r.no) {
+      const d = today();
+      r.no = "AF-" + d.stamp + "-" + String(++ordState.seq).padStart(3, "0");
+      if (first) {
+        first.textContent = r.no;
+        first.style.color = "#0F7A47";
+      }
+    }
+    ordSummary();
+  }
+
+  $("#ordBody").addEventListener("input", e => {
+    const td = e.target.closest("td[contenteditable]");
+    if (!td) return;
+    const i = Number(td.dataset.idx), key = td.dataset.key;
+    const r = ordState.rows[i];
+    if (!r) return;
+    r[key] = td.textContent.replace(/\s+/g, " ").trim();
+    ordSyncRow(i);
+  });
+
+  /* Enter: 아래 칸으로 · Tab은 브라우저 기본 이동 */
+  $("#ordBody").addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    const td = e.target.closest ? e.target.closest("td[contenteditable]") : null;
+    if (!td) return;
+    e.preventDefault();
+    const i = Number(td.dataset.idx), key = td.dataset.key;
+    const nextTr = $("#ordBody").children[i + 1];
+    const target = nextTr ? nextTr.querySelector('td[data-key="' + key + '"]') : null;
+    if (target) target.focus(); else td.blur();
+  });
+
+  /* 행 삭제 */
+  $("#ordBody").addEventListener("click", e => {
+    const btn = e.target.closest ? e.target.closest("button[data-del]") : null;
+    if (!btn) return;
+    const i = Number(btn.dataset.del);
+    ordState.rows.splice(i, 1);
+    ordRender();
+    toast("행을 삭제했습니다 · " + ordState.rows.length + "건 남음");
+  });
+
+  $("#ordSample").addEventListener("click", () => { $("#ordInput").value = ORD_SAMPLE; ordParse(); });
+  $("#ordClear").addEventListener("click", () => {
+    $("#ordInput").value = "";
+    ordState.rows = [];
+    $("#ordBody").innerHTML = "";
+    $("#ordMsg").hidden = true;
+    $("#ordTableWrap").hidden = true;
+    $("#ordCap").hidden = true;
+    $("#ordDlWrap").hidden = true;
+    const f = $("#ordFile");
+    f.textContent = "";
+    f.style.display = "none";
+  });
+  $("#ordRun").addEventListener("click", ordParse);
+  $("#ordDl").addEventListener("click", () => {
+    const d = today();
+    const rows = [ORD_HEADER].concat(
+      ordState.rows.filter(r => r.ok).map(r => [r.no, d.iso, r.name, r.phone, r.zip, r.addr, r.product, r.qty, r.memo])
+    );
+    if (rows.length < 2) { ordMsg("err", "다운로드할 정상 행이 없습니다. 수취인·주소·상품을 확인해 주세요."); return; }
+    download("오토프레시_발주서_" + d.stamp + ".csv", toCsv(rows));
+    toast(rows.length - 1 + "건 발주서 CSV를 내려받았습니다");
+  });
+
+  /* ---------- 대량발주 표준 양식 ---------- */
+  const ORD_TPL = [
+    ["수취인", "연락처", "우편번호", "주소", "상품", "수량", "요청사항"],
+    ["김민수", "010-0000-0001", "06236", "서울 강남구 테헤란로 1, 101동 101호", "제주 노지감귤 3kg (가정용)", "2", "문 앞에 놓아주세요"],
+    ["이서연", "010-0000-0002", "13529", "경기 성남시 분당구 판교역로 2", "논산 설향 딸기 750g (특)", "1", ""]
+  ];
+  $("#ordTpl").addEventListener("click", () => {
+    download("오토프레시_대량발주_표준양식.csv", toCsv(ORD_TPL));
+    toast("표준 양식을 내려받았습니다. 예시 행은 지우고 쓰세요");
+  });
+
+  /* ---------- 파일 업로드: 인코딩·머리글 자동 인식 ---------- */
+  function decodeBytes(buf) {
+    const bytes = new Uint8Array(buf);
+    if (typeof TextDecoder === "undefined") {
+      let s = "";
+      for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+      return { text: s, enc: "기본" };
+    }
+    if (bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) {
+      return { text: new TextDecoder("utf-8").decode(bytes), enc: "UTF-8 (BOM)" };
+    }
+    try {
+      return { text: new TextDecoder("utf-8", { fatal: true }).decode(bytes), enc: "UTF-8" };
+    } catch (err) { /* EUC-KR 추정 */ }
+    try {
+      return { text: new TextDecoder("euc-kr").decode(bytes), enc: "EUC-KR" };
+    } catch (err) {
+      return { text: new TextDecoder("utf-8").decode(bytes), enc: "UTF-8 (추정)" };
+    }
+  }
+
+  function ordReadFile(file) {
+    const label = $("#ordFile");
+    label.style.display = "block";
+    label.textContent = "⏳ " + file.name + " 읽는 중…";
+    if (file.size > 3 * 1024 * 1024) {
+      label.textContent = "⚠️ " + file.name + " — 파일이 너무 큽니다 (3MB 이하 권장)";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dec = decodeBytes(reader.result);
+      const text = String(dec.text || "").replace(/^\uFEFF/, "");
+      if (!text.trim()) {
+        label.textContent = "⚠️ " + file.name + " — 내용이 비어 있습니다";
+        ordMsg("err", "파일이 비어 있습니다. 다른 파일을 선택해 주세요.");
+        return;
+      }
+      $("#ordInput").value = text;
+      const ok = ordParse();
+      label.textContent = (ok ? "✅ " : "⚠️ ") + file.name + " · " + dec.enc + " 인식" + (ok ? " · " + ordState.rows.length + "행" : "");
+      if (ok) ordMsg("ok", file.name + " (" + dec.enc + ")에서 " + ordState.rows.length + "행을 불러왔습니다. 표를 확인한 뒤 CSV로 내려받으세요.");
+    };
+    reader.onerror = () => { label.textContent = "⚠️ " + file.name + " — 읽지 못했습니다"; };
+    reader.readAsArrayBuffer(file);
+  }
+
+  const ordDrop = $("#ordDrop");
+  const ordFileInput = $("#ordFileInput");
+  ordDrop.addEventListener("click", () => ordFileInput.click());
+  ordDrop.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ordFileInput.click(); }
+  });
+  ["dragenter", "dragover"].forEach(ev => ordDrop.addEventListener(ev, e => {
+    e.preventDefault();
+    ordDrop.classList.add("is-over");
+  }));
+  ["dragleave", "dragend"].forEach(ev => ordDrop.addEventListener(ev, () => ordDrop.classList.remove("is-over")));
+  ordDrop.addEventListener("drop", e => {
+    e.preventDefault();
+    ordDrop.classList.remove("is-over");
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) ordReadFile(f);
+  });
+  ordFileInput.addEventListener("change", () => {
+    const f = ordFileInput.files && ordFileInput.files[0];
+    if (f) ordReadFile(f);
+    ordFileInput.value = "";
+  });
+
+  /* ---------- 카카오톡 발주 문구 ---------- */
+  function ordKakaoText() {
+    const rows = ordState.rows.filter(r => r.ok);
+    if (!rows.length) return "";
+    const d = today();
+    const lines = ["[오토프레시 발주서 " + d.iso + "]", "총 " + rows.length + "건", ""];
+    rows.forEach((r, i) => {
+      lines.push((i + 1) + ") " + r.no);
+      lines.push("· 수취인: " + r.name + (r.phone ? " (" + r.phone + ")" : ""));
+      lines.push("· 주소: " + (r.zip ? "(" + r.zip + ") " : "") + r.addr);
+      lines.push("· 상품: " + r.product + (r.qty ? " / 수량 " + r.qty : ""));
+      if (r.memo) lines.push("· 요청: " + r.memo);
+      lines.push("");
+    });
+    lines.push("※ 출고 가능 여부와 송장번호 회신 부탁드립니다.");
+    return lines.join("\n");
+  }
+  $("#ordCopy").addEventListener("click", () => {
+    const t = ordKakaoText();
+    if (!t) { ordMsg("err", "복사할 정상 행이 없습니다. 수취인·주소·상품을 확인해 주세요."); return; }
+    copyText(t, ordState.rows.filter(r => r.ok).length + "건 발주 문구를 복사했어요. 카카오톡·문자에 붙여넣으세요.");
+  });
+
+  /* ---------- 입력 방법 전환 · 웹 시트 버튼 ---------- */
+  $$(".seg button").forEach(b => b.addEventListener("click", () => {
+    const sheet = b.dataset.mode === "sheet";
+    $$(".seg button").forEach(x => {
+      const on = x === b;
+      x.classList.toggle("is-on", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $("#ordModeImport").hidden = sheet;
+    $("#ordModeSheet").hidden = !sheet;
+    if (sheet && !ordState.rows.length) ordAddRows(3);
+  }));
+  $("#ordAdd1").addEventListener("click", () => ordAddRows(1));
+  $("#ordAdd5").addEventListener("click", () => ordAddRows(5));
+  $("#ordRowsClear").addEventListener("click", () => {
+    ordState.rows = [];
+    ordState.seq = 0;
+    ordRender();
+    ordMsg("ok", "표를 비웠습니다. [+ 행 추가]로 다시 시작하세요.");
+  });
+
+  /* =========================================================
+     TOOL 1-B  농가 → 셀러 송장
+     ========================================================= */
+  const trkState = { rows: [] };
+  const TRK_SAMPLE =
+    "주문번호\t택배사\t송장번호\n" +
+    "202612170001\tCJ대한통운\t123456789012\n" +
+    "202612170002\t한진택배\t9876543210\n" +
+    "202612170003\t롯데택배\t5566778899";
+
+  function trkPlatform() {
+    const el = $('input[name="trkPlat"]:checked');
+    return el ? el.value : "smartstore";
+  }
+
+  function trkParse() {
+    const text = $("#trkInput").value;
+    if (!text.trim()) { trkMsg("err", "송장 목록을 붙여넣거나 [샘플 불러오기]를 눌러주세요."); return; }
+    const t = readTable(text);
+    if (!t.rows.length) { trkMsg("err", "읽을 수 있는 행이 없습니다."); return; }
+
+    let map = t.map;
+    if (!t.header) {
+      const w = Math.max.apply(null, t.rows.map(r => r.length));
+      map = w >= 4
+        ? { order: 0, suborder: 1, courier: 2, tracking: 3 }
+        : { order: 0, courier: 1, tracking: 2 };
+    }
+    if (map.tracking === undefined && map.order === undefined) {
+      trkMsg("err", "열을 알아보지 못했습니다. 머리글(주문번호·택배사·송장번호)을 함께 붙여넣어 주세요.");
+      return;
+    }
+    const get = (row, key) => {
+      const i = map[key];
+      return i === undefined ? "" : String(row[i] == null ? "" : row[i]).trim();
+    };
+    const fill = $("#trkCourier").value.trim();
+
+    trkState.rows = t.rows.map(row => {
+      if (!row.some(c => String(c).trim())) return null;
+      const rec = {
+        order: get(row, "order"),
+        suborder: get(row, "suborder"),
+        courier: get(row, "courier") || fill,
+        tracking: get(row, "tracking").replace(/\s+/g, "")
+      };
+      const digits = rec.tracking.replace(/[^0-9]/g, "");
+      rec.ok = !!(rec.order && rec.courier && digits.length >= 8 && digits.length <= 14);
+      rec.reason = !rec.order ? "주문번호 없음"
+        : !rec.courier ? "택배사 없음"
+        : digits.length < 8 ? "송장번호 자릿수 부족"
+        : rec.ok ? "" : "송장번호 형식 확인";
+      return rec;
+    }).filter(Boolean);
+
+    if (!trkState.rows.length) { trkMsg("err", "변환할 행이 없습니다."); return; }
+
+    trkRender();
+    const good = trkState.rows.filter(r => r.ok).length;
+    const bad = trkState.rows.length - good;
+    if (bad) trkMsg("warn", "총 " + trkState.rows.length + "건 · 정상 " + good + "건 · 확인 필요 " + bad + "건. 빨간 행은 다운로드에서 제외되며, 표에서 고치면 포함됩니다.");
+    else trkMsg("ok", "총 " + good + "건이 " + (trkPlatform() === "coupang" ? "쿠팡" : "스마트스토어") + " 송장등록 양식으로 변환되었습니다.");
+  }
+
+  function trkMsg(kind, text) {
+    const el = $("#trkMsg");
+    el.className = "msg " + kind;
+    el.textContent = text;
+    el.hidden = false;
+  }
+
+  function trkRender() {
+    const plat = trkPlatform();
+    const cols = plat === "coupang"
+      ? [["order", "주문번호"], ["courier", "택배사"], ["tracking", "송장번호"]]
+      : [["order", "주문번호"], ["suborder", "상품주문번호"], ["courier", "택배사"], ["tracking", "송장번호"]];
+    const head = $("#trkHead");
+    head.innerHTML = "";
+    const htr = document.createElement("tr");
+    cols.forEach(([, label]) => { const th = document.createElement("th"); th.textContent = label; htr.appendChild(th); });
+    head.appendChild(htr);
+
+    const body = $("#trkBody");
+    body.innerHTML = "";
+    trkState.rows.forEach((r, i) => {
+      const tr = document.createElement("tr");
+      cols.forEach(([key]) => {
+        const td = document.createElement("td");
+        cell(td, r[key], true, key, i);
+        if (key === "tracking" || key === "order") td.className = r.ok ? "ok" : "bad";
+        if (key === "tracking" && !r.ok) td.title = r.reason;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    $("#trkTableWrap").hidden = false;
+    $("#trkCap").hidden = false;
+    $("#trkDlWrap").hidden = false;
+    $("#trkCount").textContent = "총 " + trkState.rows.length + "건 · " + (plat === "coupang" ? "쿠팡" : "스마트스토어") + " 양식";
+  }
+
+  $("#trkBody").addEventListener("input", e => {
+    const td = e.target.closest("td[contenteditable]");
+    if (!td) return;
+    const i = Number(td.dataset.idx), key = td.dataset.key;
+    const r = trkState.rows[i];
+    if (!r) return;
+    r[key] = td.textContent.trim();
+    if (key === "tracking") r.tracking = r.tracking.replace(/\s+/g, "");
+    const digits = r.tracking.replace(/[^0-9]/g, "");
+    const wasOk = r.ok;
+    r.ok = !!(r.order && r.courier && digits.length >= 8 && digits.length <= 14);
+    if (wasOk !== r.ok) {
+      const tr = $("#trkBody").children[i];
+      if (tr) Array.prototype.forEach.call(tr.children, (c, ci) => { c.className = r.ok ? "ok" : "bad"; });
+    }
+  });
+
+  $("#trkSample").addEventListener("click", () => { $("#trkInput").value = TRK_SAMPLE; trkParse(); });
+  $("#trkClear").addEventListener("click", () => {
+    $("#trkInput").value = "";
+    trkState.rows = [];
+    $("#trkHead").innerHTML = "";
+    $("#trkBody").innerHTML = "";
+    $("#trkMsg").hidden = true;
+    $("#trkTableWrap").hidden = true;
+    $("#trkCap").hidden = true;
+    $("#trkDlWrap").hidden = true;
+  });
+  $("#trkRun").addEventListener("click", trkParse);
+  $$('input[name="trkPlat"]').forEach(r => r.addEventListener("change", () => {
+    if (trkState.rows.length) { trkRender(); trkMsg("ok", "출력 양식을 " + (trkPlatform() === "coupang" ? "쿠팡" : "스마트스토어") + "으로 바꿨습니다."); }
+  }));
+  $("#trkDl").addEventListener("click", () => {
+    const plat = trkPlatform();
+    const d = today();
+    const head = plat === "coupang" ? ["주문번호", "택배사", "송장번호"] : ["주문번호", "상품주문번호", "택배사", "송장번호"];
+    const rows = [head].concat(trkState.rows.filter(r => r.ok).map(r =>
+      plat === "coupang" ? [r.order, r.courier, r.tracking] : [r.order, r.suborder, r.courier, r.tracking]
+    ));
+    if (rows.length < 2) { trkMsg("err", "다운로드할 정상 행이 없습니다. 주문번호·택배사·송장번호를 확인해 주세요."); return; }
+    download("오토프레시_송장_" + (plat === "coupang" ? "쿠팡" : "스마트스토어") + "_" + d.stamp + ".csv", toCsv(rows));
+    toast(rows.length - 1 + "건 송장 CSV를 내려받았습니다");
+  });
+
+  /* =========================================================
+     CALC 1 셀러 순마진
+     ========================================================= */
+  function calcSeller() {
+    const supply = num($("#sSupply"));
+    const price = num($("#sPrice"));
+    const feeRate = Number($("#sPlat").value) / 100;
+    const csRate = num($("#sCs")) / 100;
+    const adRate = num($("#sAd")) / 100;
+
+    const feeAmt = price * feeRate;
+    const csAmt = price * csRate;
+    const adAmt = price * adRate;
+    const net = price - supply - feeAmt - csAmt - adAmt;
+    const netRate = price > 0 ? (net / price) * 100 : 0;
+    const denom = 1 - feeRate - csRate - adRate - 0.2;
+    const rec = denom > 0 ? supply / denom : NaN;
+
+    $("#sFeeRate").textContent = (feeRate * 100).toFixed(2) + "%";
+    const sNet = $("#sNet");
+    sNet.textContent = won(net);
+    sNet.classList.toggle("neg", net < 0);
+    $("#sNetRate").textContent = pct(netRate);
+    $("#sNetRate").classList.toggle("neg", netRate < 0);
+    $("#sFeeAmt").textContent = "−" + won(feeAmt).replace("-", "");
+    $("#sCsAmt").textContent = "−" + won(csAmt);
+    $("#sAdAmt").textContent = "−" + won(adAmt);
+    $("#sRec").textContent = isFinite(rec) ? won(rec) : "계산 불가";
+
+    const v = $("#sVerdict");
+    v.classList.remove("warn");
+    if (!(price > 0)) {
+      v.textContent = "판매가를 입력하면 순수익이 계산됩니다.";
+    } else if (net < 0) {
+      v.classList.add("warn");
+      v.textContent = "지금 조건에서는 건당 " + won(Math.abs(net)) + " 손해입니다. 판매가를 올리거나 공급가·광고비를 낮춰야 합니다.";
+    } else if (!isFinite(rec)) {
+      v.classList.add("warn");
+      v.textContent = "수수료·CS·광고비 합계가 80%를 넘어 20% 마진 권장가를 계산할 수 없습니다.";
+    } else {
+      const gap = rec - price;
+      v.textContent = "순수익률 " + pct(netRate) + " · 순수익률 20%를 남기려면 " + won(rec) + "에 판매하시면 됩니다 (" + (gap >= 0 ? "지금보다 " + won(gap) + " 높게" : "지금보다 " + won(Math.abs(gap)) + " 낮게") + ").";
+    }
+  }
+  ["sSupply", "sPrice", "sCs", "sAd"].forEach(id => $("#" + id).addEventListener("input", calcSeller));
+  $("#sPlat").addEventListener("change", calcSeller);
+
+  /* =========================================================
+     CALC 2 농가 공판장 vs 직송
+     ========================================================= */
+  function calcFarm() {
+    const auction = num($("#fAuction"));
+    const rate = num($("#fRate")) / 100;
+    const direct = num($("#fDirect"));
+    const box = num($("#fBox"));
+    const ship = num($("#fShip"));
+
+    const auctionNet = auction * (1 - rate);
+    const directNet = direct - box - ship;
+    const diff = directNet - auctionNet;
+    const breakEven = auctionNet + box + ship;
+
+    const fDiff = $("#fDiff");
+    fDiff.textContent = (diff > 0 ? "+" : diff < 0 ? "−" : "") + won(Math.abs(diff));
+    fDiff.classList.toggle("neg", diff < 0);
+    $("#fAuctionNet").textContent = won(auctionNet);
+    $("#fDirectNet").textContent = won(directNet);
+    $("#fDirectNet").classList.toggle("neg", directNet < 0);
+    const f100 = $("#f100");
+    f100.textContent = (diff > 0 ? "+" : diff < 0 ? "−" : "") + won(Math.abs(diff) * 100);
+    f100.classList.toggle("neg", diff < 0);
+    $("#fBreak").textContent = won(breakEven);
+
+    const v = $("#fVerdict");
+    v.classList.remove("warn");
+    if (auction <= 0 && direct <= 0) {
+      v.textContent = "경락가와 직송 공급가를 입력하면 비교 결과가 나옵니다.";
+    } else if (directNet < 0) {
+      v.classList.add("warn");
+      v.textContent = "박스비·택배비가 직송 공급가보다 큽니다. 이 조건이면 직송은 손해이므로 공급가를 다시 확인해 주세요.";
+    } else if (diff > 0) {
+      v.textContent = "이 조건이면 직송이 박스당 " + won(diff) + " 더 남습니다. 100박스면 약 " + won(diff * 100) + " 차이입니다.";
+    } else if (diff < 0) {
+      v.classList.add("warn");
+      v.textContent = "이 조건이면 직송이 박스당 " + won(Math.abs(diff)) + " 덜 남습니다. 직송 공급가가 " + won(breakEven) + " 이상이어야 공판장과 같아집니다.";
+    } else {
+      v.textContent = "두 방식이 같습니다. 박스·택배비 부담 주체를 계약서에서 확인해 주세요.";
+    }
+  }
+  ["fAuction", "fRate", "fDirect", "fBox", "fShip"].forEach(id => $("#" + id).addEventListener("input", calcFarm));
+
+  /* =========================================================
+     TOOL 3  CS 자동 응대 · 농가 보상 전달 양식
+     ========================================================= */
+  const CS_CH = { smartstore: "네이버 스마트스토어", coupang: "쿠팡", kakao: "카카오톡 채널" };
+  const CS_TYPE = {
+    rot: "무름·변질",
+    broken: "박스 파손·터짐",
+    short: "수량·중량 부족",
+    delay: "배송 지연",
+    change: "단순 변심(신선식품 불가 안내)"
+  };
+  const CS_WANT = {
+    resend: "재발송 요청",
+    partial: "부분 환불",
+    full: "전체 환불",
+    check: "확인 후 안내"
+  };
+
+  function csPick(name, dflt) {
+    const el = $('input[name="' + name + '"]:checked');
+    return el && el.value ? el.value : dflt;
+  }
+  function csVal(id) {
+    const el = $("#" + id);
+    return el ? String(el.value || "").trim() : "";
+  }
+  function csNow() {
+    const d = new Date();
+    const p = v => String(v).padStart(2, "0");
+    const wd = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " (" + wd + ") " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  /* [CS-COMPOSE] */
+  function csCompose(v) {
+    const typeLabel = CS_TYPE[v.type] || CS_TYPE.rot;
+    const wantLabel = CS_WANT[v.want] || CS_WANT.resend;
+    const chLabel = CS_CH[v.channel] || CS_CH.smartstore;
+
+    const cause = {
+      rot: "보내드린 상품이 도착했을 때 무름이나 변색이 있었다니 정말 죄송합니다. 신선식품은 수확·포장·배송 과정에서 온도 변화만으로도 짧은 시간에 상태가 나빠질 수 있어, 이런 경우를 저희가 가장 안타깝게 생각합니다.",
+      broken: "배송 중 박스가 파손되면서 상품이 눌리거나 흘러나온 상태로 도착했다니 죄송합니다. 운송 중 파손은 저희가 택배사에 접수해 함께 처리하겠습니다.",
+      short: "주문하신 수량·중량과 실제로 받으신 내용이 달라 불편을 드렸습니다. 출고 기록과 대조해 바로 확인하겠습니다.",
+      delay: "배송이 예정보다 늦어져 기다리시는 불편을 드렸습니다. 등록된 송장 기준으로 현재 위치와 도착 예정 시간을 확인해 바로 안내드리겠습니다.",
+      change: "받으신 상품이 기대에 못 미치셨다니 아쉽습니다. 다만 신선식품은 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항에 따라, 시간이 지나 재판매가 어려울 정도로 상품 가치가 떨어진 경우에는 단순 변심에 의한 청약철회가 제한될 수 있습니다."
+    }[v.type] || "";
+
+    const proof = {
+      rot: "[확인 부탁드릴 것]\n· 문제가 된 상품 전체가 보이는 사진\n· 무름·변색 부위를 가까이 찍은 사진\n· 박스 라벨(주문번호 확인용) 사진\n수령 후 24시간 안에 보내주시면 가장 빠르게 도와드릴 수 있습니다.",
+      broken: "[확인 부탁드릴 것]\n· 개봉 전 박스 전체 사진\n· 파손된 부분을 가까이 찍은 사진\n· 상품 상태가 보이는 사진\n가능하시면 택배기사님께 ‘파손 접수’도 함께 요청해 주세요. 저희도 택배사에 접수하겠습니다.",
+      short: "[확인 부탁드릴 것]\n· 받으신 상품 전체가 보이는 사진\n· 개수를 확인할 수 있는 사진\n· 가능하시면 저울에 올려둔 계량 사진\n부족분은 사진 확인 후 재발송 또는 차액 환불로 처리하겠습니다.",
+      delay: "[확인 부탁드릴 것]\n· 지금까지 받으신 배송 안내 문자 캡처(있다면)\n아직 도착 전이라면 따로 보내주실 사진은 없습니다. 도착 후 상품 상태가 걱정되시면 사진과 함께 다시 알려주세요.",
+      change: "[확인 부탁드릴 것]\n· 받으신 상품 전체가 보이는 사진\n· 포장·박스 상태 사진\n수령 후 상태를 확인해, 아직 판매가 가능한 정도라면 가능한 범위에서 도와드리겠습니다."
+    }[v.type] || "";
+
+    let treat = {
+      resend: "[처리 안내]\n요청하신 대로 재발송으로 진행하겠습니다. 사진 확인 후 다음 출고 일정에 맞춰 다시 보내드리고, 받으신 상품은 반송하지 않으시고 폐기해 주시면 됩니다(신선식품은 회수해도 재판매가 어려워 반송을 받지 않습니다). 발송 일정은 확인되는 대로 문자로 알려드리겠습니다.",
+      partial: "[처리 안내]\n요청하신 부분 환불로 진행하겠습니다. 사진 확인 후 환불 금액과 방법을 안내드리고, 결제 수단으로 환불되기까지 영업일 기준 3~5일가량 걸립니다(카드사·간편결제사에 따라 다를 수 있습니다).",
+      full: "[처리 안내]\n요청하신 전체 환불로 진행하겠습니다. 사진 확인 후 환불 금액과 방법을 안내드리고, 결제 수단으로 환불되기까지 영업일 기준 3~5일가량 걸립니다. 받으신 상품은 반송 없이 폐기해 주시면 됩니다.",
+      check: "[처리 안내]\n일단 접수해 두었습니다. 사진을 확인한 뒤 담당자가 처리 방향(재발송·부분 환불·전체 환불)을 정해 다시 연락드리겠습니다. 확인까지 영업일 기준 하루 정도 걸릴 수 있는 점 양해 부탁드립니다."
+    }[v.want] || "";
+
+    /* 단순 변심은 청약철회 제한 안내와 상충되지 않게 문구를 바꿉니다 */
+    if (v.type === "change" && v.want !== "check") {
+      const action = { resend: "재발송(또는 교환)", partial: "부분 환불", full: "전체 환불" }[v.want] || "보상 처리";
+      treat = "[처리 안내]\n고객님 요청은 " + wantLabel + "입니다. 다만 위 기준에 따라 상품 상태 확인이 먼저 필요합니다. 사진을 보내주시면 재판매가 가능한 정도인지 확인한 뒤, 가능한 범위에서 " + action + "로 도와드리겠습니다. 최종 처리 방향은 확인 후 다시 안내드리겠습니다.";
+    }
+
+    const symptom = {
+      rot: "수령 시 무름·변색·이취 발생 (고객 사진 확인 중)",
+      broken: "택배 운송 중 박스 파손, 내용물 눌림·유출 (고객 사진 확인 중)",
+      short: "입수 수량·중량이 주문과 상이 (고객 계량 사진 확인 중)",
+      delay: "출고 후 배송 지연, 도착 예정 안내 요청",
+      change: "고객 단순 변심 — 신선식품 청약철회 제한 기준 안내함"
+    }[v.type] || "";
+
+    const todo = {
+      rot: [
+        "해당 건의 수확일·포장일과 출고 상태를 확인해 주세요.",
+        "고객 사진 확인 후 보상 가능 여부(재발송/부분 환불/전체 환불)를 회신해 주세요.",
+        "재발송으로 진행할 경우 출고 가능 일정을 알려주세요."
+      ],
+      broken: [
+        "해당 건 출고 시 포장 상태와 택배 인계 기록을 확인해 주세요.",
+        "택배사 파손 접수를 진행했는지 확인해 주세요.",
+        "보상(재발송 또는 환불) 가능 여부와 일정을 회신해 주세요."
+      ],
+      short: [
+        "해당 주문의 출고 수량·중량 기록을 확인해 주세요.",
+        "부족분 재발송 가능 여부와 일정, 불가할 경우 차액 환불 기준을 회신해 주세요."
+      ],
+      delay: [
+        "출고일과 택배사 인계 시각을 확인해 주세요.",
+        "지연 사유(품절·출고 지연·택배사 사정)를 회신해 주세요.",
+        "배송 지연 보상 기준이 있으면 함께 알려주세요."
+      ],
+      change: [
+        "고객 단순 변심 건입니다. 실제 수령 상태 확인이 먼저 필요합니다.",
+        "반품 또는 보상(부분·전체 환불) 수용 가능 여부와, 불가할 경우 사유를 회신 부탁드립니다."
+      ]
+    }[v.type] || [];
+
+    const greet = "안녕하세요, " + (v.name ? v.name + " 고객님." : "고객님.");
+    const product = v.product ? "‘" + v.product + "’" : "주문하신 상품";
+
+    const reply = [
+      greet,
+      product + " 관련해 남겨주신 문의 확인했습니다. 먼저 불편을 드려 죄송합니다.",
+      "",
+      "· 주문번호: " + (v.order || "(확인 중)"),
+      "· 문의 유형: " + typeLabel,
+      "· 요청하신 처리: " + wantLabel,
+      "",
+      cause,
+      "",
+      proof,
+      "",
+      treat,
+      "",
+      "확인되는 대로 최대한 빠르게 처리하겠습니다. 추가로 궁금하신 점은 이 대화창에 남겨주시면 바로 확인하겠습니다.",
+      "",
+      "감사합니다.",
+      "[스토어명] 고객센터 드림"
+    ].join("\n");
+
+    const farm = [
+      "[오토프레시 CS 전달 · 보상/재발송 요청]",
+      "· 접수일시: " + (v.stamp || csNow()),
+      "· 접수 채널: " + chLabel,
+      "· 주문번호: " + (v.order || "(확인 필요)"),
+      "· 수취인: " + (v.name || "(확인 필요)"),
+      "· 상품: " + (v.product || "(확인 필요)"),
+      "· 클레임 유형: " + typeLabel,
+      "· 증상: " + symptom,
+      "· 고객 희망 처리: " + wantLabel,
+      "· 요청 사항:"
+    ].concat(todo.map((t, i) => "  " + (i + 1) + ") " + t)).concat([
+      "· 회신 기한: 접수 후 24시간 이내",
+      "· 회신 방법: 카카오톡 채널 / alstjry02@gmail.com",
+      "· 고객 사진: 확인되는 대로 함께 전달드립니다.",
+      "· 비고: 보상 확정 시 정산 반영 기준은 계약서에 따릅니다."
+    ]).join("\n");
+
+    return { reply: reply, farm: farm };
+  }
+  /* [/CS-COMPOSE] */
+
+  function csMsg(kind, text) {
+    const el = $("#csMsg");
+    el.className = "msg " + kind;
+    el.textContent = text;
+    el.hidden = false;
+  }
+
+  function csRun() {
+    const v = {
+      order: csVal("csOrder"),
+      name: csVal("csName"),
+      product: csVal("csProduct"),
+      channel: csPick("csCh", "smartstore"),
+      type: csPick("csType", "rot"),
+      want: csPick("csWant", "resend"),
+      stamp: csNow()
+    };
+    if (!v.order && !v.name && !v.product) {
+      csMsg("err", "주문번호나 상품명 중 하나는 입력해 주세요.");
+      return;
+    }
+    const out = csCompose(v);
+    $("#csReply").textContent = out.reply;
+    $("#csFarm").textContent = out.farm;
+    $("#csOut").hidden = false;
+    if (!v.order) csMsg("warn", "주문번호 없이 만들었습니다. 농가에 전달하기 전에 주문번호를 채워 넣으세요.");
+    else csMsg("ok", "고객 답변과 농가 전달 요청서를 만들었습니다. 각각 복사해서 쓰세요.");
+  }
+
+  function csSetRadio(name, val) {
+    $$('input[name="' + name + '"]').forEach(r => { r.checked = r.value === val; });
+  }
+
+  const CS_SAMPLE = {
+    order: "202612170042",
+    name: "김민수",
+    product: "제주 노지감귤 3kg (가정용)",
+    channel: "smartstore",
+    type: "rot",
+    want: "resend"
+  };
+
+  $("#csRun").addEventListener("click", csRun);
+  $("#csSample").addEventListener("click", () => {
+    $("#csOrder").value = CS_SAMPLE.order;
+    $("#csName").value = CS_SAMPLE.name;
+    $("#csProduct").value = CS_SAMPLE.product;
+    csSetRadio("csCh", CS_SAMPLE.channel);
+    csSetRadio("csType", CS_SAMPLE.type);
+    csSetRadio("csWant", CS_SAMPLE.want);
+    csRun();
+  });
+  $("#csClear").addEventListener("click", () => {
+    $("#csOrder").value = "";
+    $("#csName").value = "";
+    $("#csProduct").value = "";
+    csSetRadio("csCh", "smartstore");
+    csSetRadio("csType", "rot");
+    csSetRadio("csWant", "resend");
+    $("#csReply").textContent = "";
+    $("#csFarm").textContent = "";
+    $("#csOut").hidden = true;
+    $("#csMsg").hidden = true;
+  });
+  $("#csCopyReply").addEventListener("click", () => {
+    const t = $("#csReply").textContent.trim();
+    if (!t) { csMsg("err", "먼저 응대 문구를 생성해 주세요."); return; }
+    copyText(t, "고객 응대 답변을 복사했어요. 대화창에 붙여넣으세요.");
+  });
+  $("#csCopyFarm").addEventListener("click", () => {
+    const t = $("#csFarm").textContent.trim();
+    if (!t) { csMsg("err", "먼저 응대 문구를 생성해 주세요."); return; }
+    copyText(t, "농가 전달 요청서를 복사했어요. 카카오톡·메일에 붙여넣으세요.");
+  });
+  $$('input[name="csCh"], input[name="csType"], input[name="csWant"]').forEach(r => r.addEventListener("change", () => {
+    if (!$("#csOut").hidden) csRun();
+  }));
+  ["csOrder", "csName", "csProduct"].forEach(id => $("#" + id).addEventListener("change", () => {
+    if (!$("#csOut").hidden) csRun();
+  }));
+
+  /* =========================================================
+     COPY / MAIL
+     ========================================================= */
+  function copyText(text, okMsg) {
+    const done = () => toast(okMsg || "신청 내용을 복사했어요. 카카오톡·메일에 붙여넣으세요.");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+    function fallback() {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { toast("복사가 막혔어요. 내용을 길게 눌러 직접 복사해 주세요."); }
+      ta.remove();
+    }
+  }
+  $$("[data-copy]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const el = document.getElementById(btn.dataset.copy);
+      if (el) copyText(el.textContent.trim());
+    });
+  });
+
+  function mailLink(id, subject, tplId) {
+    const el = $("#" + id);
+    if (!el) return;
+    const body = $("#" + tplId).textContent.trim();
+    el.href = "mailto:alstjry02@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  mailLink("mailFarm", "[오토프레시] 농가 입점 문의", "tplFarm");
+  mailLink("mailSeller", "[오토프레시] 셀러 입점 문의", "tplSeller");
+
+  /* init */
+  calcSeller();
+  calcFarm();
+})();
+</script>
+</body>
+</html>
