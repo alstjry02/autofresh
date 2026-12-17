@@ -240,8 +240,18 @@ async function naverToken(credentials, wantToken) {
     const hash = bcrypt.hashSync(credentials.clientId + "_" + timestamp, credentials.clientSecret);
     signature = btoa(hash);
   } catch (e) {
-    bcryptNote = "bcrypt 모듈을 불러오지 못해 서명 단계에서 멈췄습니다(" +
-      (e && e.message ? e.message : "import error") + ").";
+    const msg = String((e && e.message) || "unknown");
+    /* 시크릿 형식 문제(붙여넣기 누락 등)와 모듈 로딩 실패를 구분합니다.
+       둘 다 "서명 실패"로 뭉뚱그리면 실제 원인(잘못 넣은 Client Secret)을 찾기 어렵습니다. */
+    if (/salt/i.test(msg)) {
+      return {
+        ok: false, market: "naver", code: "invalid_secret_format",
+        message: "네이버 Client Secret 형식이 올바르지 않습니다. 네이버 시크릿은 `$2a$10$...` 형태의 bcrypt salt 문자열이며, 일부만 붙여넣으면 이 오류가 납니다. 커머스API센터에서 시크릿을 다시 복사해 주세요.",
+        detail: msg.slice(0, 200),
+        mock: { market: "naver", checkedFields: ["clientId", "clientSecret"], passed: false }
+      };
+    }
+    bcryptNote = "bcrypt 모듈을 불러오지 못해 서명 단계에서 멈췄습니다(" + msg + ").";
   }
 
   if (!signature) {
