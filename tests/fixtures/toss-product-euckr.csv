@@ -1,0 +1,3 @@
+카테고리,상품명,브랜드,상품 관리 코드,옵션 유형,옵션값,옵션 관리 코드,모델 번호,판매가,정상가,재고수량,상품 대표 썸네일,옵션 썸네일,검색 키워드,배송 템플릿명,교환/반품 템플릿명,면세 여부,문화비소득공제가능여부,성인상품 여부,병행수입 여부,해외구매대행 여부,상품 고시 정보
+식품>과일>감귤,제주 노지감귤 3kg 가정용,노브랜드,AF-TAN-3K,중량,"3kg,5kg",AF-TAN-3K-3,AF-TAN-3K,15900,19900,120,https://example.com/af/tangerine-3k.jpg,https://example.com/af/tangerine-3k-opt.jpg,"제주감귤,노지감귤,3kg",기본 배송,기본 교환/반품,Y,N,N,N,N,상품 상세 참조
+식품>과일>딸기,논산 설향 딸기 750g 특,노브랜드,AF-STR-750,중량,750g,AF-STR-750-750,AF-STR-750,18900,22900,60,https://example.com/af/strawberry-750.jpg,https://example.com/af/strawberry-750-opt.jpg,"설향딸기,논산딸기,750g",기본 배송,기본 교환/반품,Y,N,N,N,N,상품 상세 참조
